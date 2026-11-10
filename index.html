@@ -3,11 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BIM9_Connect - Smart Piping Solutions</title>
+    <title>BIM9_Connect – Revit add-in for MEP connections, clash checks and sheets</title>
+    <meta name="description" content="BIM9_Connect adds 75 tools to Autodesk Revit 2022–2026: one-click tee and elbow connections for pipes, ducts, cable trays and conduits, clash checks with linked models, sheets, tags, CAD export and an AI connection. Pipe and MEP tools are free.">
+    <meta name="theme-color" content="#060a1a">
+    <link rel="canonical" href="https://bim9connect.us/">
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BIM9_Connect">
+    <meta property="og:title" content="BIM9_Connect – Revit add-in for MEP engineers">
+    <meta property="og:description" content="75 Revit tools for MEP connections, clash checks and documentation. Pipe and MEP tools free, 30-day trial of everything else.">
+    <meta property="og:url" content="https://bim9connect.us/">
+    <meta property="og:image" content="https://bim9connect.us/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YV2KRNF49S"></script>
@@ -17,897 +38,664 @@
         gtag('js', new Date());
         gtag('config', 'G-YV2KRNF49S');
     </script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-        }
-
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-
-        .nav-links a:hover {
-            opacity: 0.8;
-        }
-
-
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 150px 2rem 100px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s 0.2s backwards;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s 0.4s backwards;
-        }
-
-        .cta-button {
-            background: white;
-            color: #667eea;
-            padding: 1rem 2.5rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: bold;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-
-        .cta-button.download {
-            background: #28a745;
-            color: white;
-        }
-
-        .cta-button.download:hover {
-            background: #218838;
-        }
-
-        .cta-button.autodesk {
-            background: #6607ec;
-            color:yellow;
-            box-shadow: 0 4px 15px rgba(102, 7, 236, 0.4);
-        }
-
-        .cta-button.autodesk:hover {
-            background: #4f06b8;
-            color:yellow;
-            box-shadow: 0 8px 25px rgba(102, 7, 236, 0.5);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #667eea;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card h3 {
-            color: #667eea;
-            margin-bottom: 1rem;
-        }
-
-        .about {
-            background: #f8f9fa;
-        }
-
-        .gallery {
-            background: white;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .gallery-item {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .gallery-item:hover {
-            transform: scale(1.05);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .gallery-item-content {
-            padding: 1rem;
-            background: white;
-        }
-
-        .gallery-item-content h3 {
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
-
-        .video-section {
-            background: #f8f9fa;
-        }
-
-        .video-container {
-            max-width: 900px;
-            margin: 0 auto;
-            margin-top: 3rem;
-        }
-
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .download-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-
-        .download-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .download-section p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .download-button {
-            background: white;
-            color: #667eea;
-            padding: 1.5rem 3rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.3rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .download-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
-
-        .download-icon {
-            font-size: 1.5rem;
-        }
-
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #667eea;
-            font-weight: bold;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.8rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            width: 100%;
-            transition: transform 0.3s;
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.05);
-        }
-
-        footer {
-            background: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .stats-bar {
-            background: #34495e;
-            color: white;
-            padding: 1rem;
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            margin-top: 0.5rem;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .nav-links {
-                gap: 1rem;
-            }
-
-            .nav-links a {
-                display: none;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .cta-button {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
-    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "BIM9_Connect",
+      "applicationCategory": "DesignApplication",
+      "applicationSubCategory": "Autodesk Revit add-in",
+      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "softwareVersion": "4.0.5",
+      "softwareRequirements": "Autodesk Revit 2022, 2023, 2024, 2025 or 2026",
+      "description": "Revit add-in with 75 tools for MEP connections, clash checks and documentation.",
+      "url": "https://bim9connect.us/",
+      "image": "https://bim9connect.us/assets/img/og-image.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Pipe and MEP tools free; 30-day trial of all tools" },
+      "publisher": { "@type": "Organization", "name": "BIM9 Solution", "email": "bim9solution@gmail.com", "url": "https://bim9connect.us/" }
+    }
+    </script>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">BIM9_Connect</div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#features" class="nav-link">Features</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                <li><a href="#videos" class="nav-link">Videos</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <section id="home" class="hero">
-        <h1>BIM9_Connect</h1>
-        <p>Smart MEP Solutions for Modern Construction</p>
-        <div class="hero-buttons">
-            <!--<a href="https://bim9connect.lemonsqueezy.com/checkout/buy/0db2c7e8-b7a0-4331-bcc0-f2b3ed8e289e" class="cta-button">Purchase Now</a>-->
-            <a href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" class="cta-button autodesk" target="_blank" rel="noopener">Purchase On Autodesk</a>
-            <a href="#download" class="cta-button download">Download Free Trial</a>
-        </div>
-    </section>
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+        <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 13h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#141c48"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="9.25" fill="none" stroke="#5c68fa" stroke-opacity=".55" stroke-width="1.5"/><path d="M7 13h9a4 4 0 0 1 4 4v6a4 4 0 0 0 4 4h9" fill="none" stroke="#25cadc" stroke-width="5" stroke-linecap="round"/><path d="M7 11.6h9" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/></symbol>
+    </defs>
+</svg>
 
-    <section id="features">
-        <div class="container">
-            <h2 class="section-title">Key Features</h2>
-            <div class="features">
-                <div class="feature-card">
-                    <div class="feature-icon">🔧</div>
-                    <h3>Precision Design</h3>
-                    <p>Utilize BIM technology for highly accurate MEP system design, optimizing space and costs.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Smart Management</h3>
-                    <p>Monitor and manage entire MEP systems with digital data, enabling efficient maintenance and operation.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Rapid Installation</h3>
-                    <p>Reduce construction time with optimized design solutions and advanced technology support.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🛡️</div>
-                    <h3>Safety Assured</h3>
-                    <p>Comply with international safety standards, ensuring stable and sustainable system operation.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💰</div>
-                    <h3>Cost Savings</h3>
-                    <p>Minimize material waste and time, delivering optimal economic efficiency for projects.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🌍</div>
-                    <h3>Eco-Friendly</h3>
-                    <p>Green solutions that protect the environment and promote sustainable development for the future.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <h2 class="section-title">Project Gallery</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://raw.githubusercontent.com/bim9solution/bim9pipes_website/main/WhatsApp%20Image%202026-01-06%20at%2010.54.31%20AM.jpeg" alt="BIM MEP Design">
-                    <div class="gallery-item-content">
-                        <h3>3D MEP Model</h3>
-                        <p>Advanced 3D modeling for complex MEP systems</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&h=400&fit=crop" alt="Construction Site">
-                    <div class="gallery-item-content">
-                        <h3>On-Site Installation</h3>
-                        <p>Professional installation team in action</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop" alt="Engineering Team">
-                    <div class="gallery-item-content">
-                        <h3>Expert Engineering</h3>
-                        <p>Experienced engineers delivering quality solutions</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&h=400&fit=crop" alt="Modern Building">
-                    <div class="gallery-item-content">
-                        <h3>Modern Projects</h3>
-                        <p>Cutting-edge solutions for contemporary buildings</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&h=400&fit=crop" alt="Industrial Piping">
-                    <div class="gallery-item-content">
-                        <h3>Industrial Solutions</h3>
-                        <p>Heavy-duty MEP for industrial applications</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop" alt="Smart Building">
-                    <div class="gallery-item-content">
-                        <h3>Smart Buildings</h3>
-                        <p>Integrated systems for intelligent buildings</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="videos" class="video-section">
-        <div class="container">
-            <h2 class="section-title">Video Tutorials & Demos</h2>
-            
-            <div class="video-container">
-                <h3 style="text-align: center; margin-bottom: 1.5rem; color: #667eea;">Featured Video</h3>
-                <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/6sB0jzgIq5Y" title="BIM9_Connect Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <div class="video-grid">
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/H9-jNe9hKuE" title="Tutorial 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>ExportCAD - Export multi sheets into one CAD file</h3>
-                        
-                    </div>
-                </div>
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/j3xr4g16mQ4" title="Tutorial 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Search Elements</h3>
-                        
-                    </div>
-                </div>
-
-                
-
-                
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/OgTnvDWnid0" title="Tutorial 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>ParaConnect - Connect two selected parallel pipes</h3>
-                        
-                    </div>
-                </div>
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/0ZvDSGyE5Sw" title="Tutorial 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Delete and reconnect pipe with fittings</h3>
-                        
-                    </div>
-                </div>
-
-                
-                
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/NrFmdxjenMI" title="Tutorial 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>PerpenConnect - Connect two selected perpendicular pipes with big difference elevation</h3>
-                        
-                    </div>
-                </div>
-                
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/uzHbc8VpVsM" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Connect selected pipes by elbows at the 300mm distance</h3>
-                       
-                    </div>
-                </div>
-
-
-                
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/ovFT0Pg-AO0" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Convert one elbow 90 degree to one elbow 45 degree</h3>
-                       
-                    </div>
-                </div>
-
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/CajF_iKtAwI" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Check Clash And Solving</h3>
-                       
-                    </div>
-                </div>
-
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/1oXhVDAHU_U" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>RotateElements- Rotate selected elements around the selected axis</h3>
-                       
-                    </div>
-                </div>
-
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/mKzQXznkQlM" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>ExtraCallout and ExtraSection</h3>
-                       
-                    </div>
-                </div>
-
-
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/2iKeqVSqcXM" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Create multi sheets by select views</h3>
-                       
-                    </div>
-                </div>
-                
-
-                <div class="gallery-item">
-                    <div class="video-wrapper" style="padding-bottom: 56.25%;">
-                        <iframe src="https://www.youtube.com/embed/U1Zl4_RdPmA" title="Tutorial 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="gallery-item-content">
-                        <h3>Create Sheet with active view</h3>
-                       
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="download" class="download-section">
-        <div class="container">
-            <h2>Download BIM9_Connect</h2>
-            <p>Get the latest version and start optimizing your MEP projects today!</p>
-            <a href="https://github.com/bim9solution/BIM9_Connect_Purchase/releases/download/BIM9_Connect/BIM9_Connect_Setup.rar" class="download-button" download onclick="trackDownload()">
-                <span class="download-icon">⬇️</span>
-                <span>Download v4.0.5</span>
+<header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+        <a class="brand" href="#home" aria-label="BIM9_Connect home">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+            <span>BIM9_Connect<small>for Revit</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+            <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#ai">AI</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a class="btn btn-sm btn-ghost-dark" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">Buy</a>
+            <a class="btn btn-sm btn-primary" href="#download">
+                <svg aria-hidden="true"><use href="#i-download"/></svg>Download
             </a>
-            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">Windows 10/11 • 64-bit</p>
         </div>
-    </section>
+    </nav>
+</header>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About BIM9_Connect</h2>
-            <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
-                BIM9_Connect is a pioneer in applying BIM (Building Information Modeling) technology to the design and construction of MEP systems. With our experienced engineering team and modern technology, we are committed to delivering the most optimal solutions for every project.
-            </p>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>v4.0.5<span class="sep" aria-hidden="true"></span>Revit 2022 – 2026</span>
+            <h1>Connect, check and document MEP — <em>in one click.</em></h1>
+            <p class="hero-sub">BIM9_Connect adds 75 tools to the Revit ribbon: tees and elbows for pipes, ducts, cable trays and conduits, clash checks across linked models, sheets, tags and CAD export — plus a connection that lets AI assistants work in your model.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#download">
+                    <svg aria-hidden="true"><use href="#i-download"/></svg>Download free
+                </a>
+                <a class="btn btn-ghost-dark" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">
+                    Buy on Autodesk App Store<svg aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+            </div>
+            <ul class="hero-meta">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pipe &amp; MEP tools free forever</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>30-day trial of every tool</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Windows 10/11 · 64-bit</li>
+            </ul>
         </div>
-    </section>
 
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <form class="contact-form" onsubmit="handleSubmit(event)">
-                <!-- Honeypot: hidden anti-spam field. Real users never see or fill this. -->
-                <div class="honeypot" style="position:absolute; left:-9999px;" aria-hidden="true">
-                    <label>Leave this field empty</label>
-                    <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off">
+        <div class="hero-visual">
+            <div class="viewport play" id="viewport">
+                <div class="viewport-bar">
+                    <span><b>{3D}</b> · Plumbing · ParaConnect1</span>
+                    <button class="replay" type="button" id="replay" aria-label="Replay the animation">
+                        <svg aria-hidden="true"><use href="#i-replay"/></svg>Replay
+                    </button>
                 </div>
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" required>
+                <div class="viewport-canvas">
+                    <div class="grid-bg" aria-hidden="true"></div>
+                    <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span>
+                    <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+                    <svg class="scheme" viewBox="0 0 560 440" role="img" aria-labelledby="scheme-title">
+                        <title id="scheme-title">Animation: ParaConnect1 joins a main pipe and a higher branch pipe with a tee, a 45° pipe and an elbow.</title>
+                        <defs>
+                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="5" result="b"/>
+                                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <!-- grid lines + bubbles -->
+                        <g class="fade" style="--d:.1s" stroke="#36418a" stroke-width="1" stroke-dasharray="14 5 3 5">
+                            <path d="M80 58V380"/><path d="M300 58V380"/>
+                        </g>
+                        <g class="fade" style="--d:.1s" font-size="12" text-anchor="middle" fill="#9aa4ff">
+                            <circle cx="80" cy="40" r="14" fill="none" stroke="#5c68fa" stroke-width="1.4"/><text x="80" y="44.5">A</text>
+                            <circle cx="300" cy="40" r="14" fill="none" stroke="#5c68fa" stroke-width="1.4"/><text x="300" y="44.5">B</text>
+                        </g>
+
+                        <!-- existing model: main + branch -->
+                        <path class="draw" style="--d:.2s;--dur:1s" pathLength="1" d="M30 300H510" stroke="#1f7f93" stroke-width="18" fill="none"/>
+                        <path class="draw" style="--d:.2s;--dur:1s" pathLength="1" d="M30 294.5H510" stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none"/>
+                        <path class="draw" style="--d:.6s;--dur:.7s" pathLength="1" d="M370 130H510" stroke="#1f7f93" stroke-width="14" fill="none"/>
+                        <path class="draw" style="--d:.6s;--dur:.7s" pathLength="1" d="M370 125.8H510" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" fill="none"/>
+
+                        <g class="fade" style="--d:1s" font-size="12" fill="#8f98c6">
+                            <text x="318" y="338">MAIN · Ø150 · i = 1%</text>
+                            <text x="440" y="106" text-anchor="middle">BRANCH · Ø100</text>
+                        </g>
+
+                        <!-- the two picks -->
+                        <circle class="ripple" style="--d:1.35s" cx="140" cy="300" r="13" fill="none" stroke="#c5cbff" stroke-width="2"/>
+                        <g class="fade" style="--d:1.35s" font-size="11.5" fill="#c5cbff">
+                            <circle cx="140" cy="300" r="4" fill="#fff"/>
+                            <text x="112" y="270">1 · PICK MAIN</text>
+                        </g>
+                        <circle class="ripple" style="--d:1.95s" cx="465" cy="130" r="13" fill="none" stroke="#c5cbff" stroke-width="2"/>
+                        <g class="fade" style="--d:1.95s" font-size="11.5" fill="#c5cbff">
+                            <circle cx="465" cy="130" r="4" fill="#fff"/>
+                            <text x="404" y="168">2 · PICK BRANCH</text>
+                        </g>
+
+                        <!-- what ParaConnect1 builds -->
+                        <path class="draw" style="--d:2.55s;--dur:.8s" pathLength="1" d="M200 300L370 130" stroke="#3fe2f2" stroke-width="14" fill="none" filter="url(#glow)"/>
+                        <path class="draw" style="--d:2.55s;--dur:.8s" pathLength="1" d="M197.4 297.4L367.4 127.4" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+                        <rect class="pop" style="--d:3.3s" x="183" y="286" width="34" height="28" rx="6" fill="#5c68fa" stroke="#c5cbff" stroke-width="1.5"/>
+                        <circle class="pop" style="--d:3.45s" cx="370" cy="130" r="14" fill="#5c68fa" stroke="#c5cbff" stroke-width="1.5"/>
+
+                        <g class="fade" style="--d:3.6s">
+                            <path d="M252 300A52 52 0 0 0 236.8 263.2" fill="none" stroke="#9aa4ff" stroke-width="1.5"/>
+                            <text x="258" y="276" font-size="13" fill="#dfe3ff">45°</text>
+                            <text x="200" y="338" font-size="12" fill="#dfe3ff" text-anchor="middle">TEE</text>
+                            <text x="352" y="110" font-size="12" fill="#dfe3ff" text-anchor="end">ELBOW</text>
+                        </g>
+                        <g class="fade" style="--d:3.75s" stroke="#7d87c9" stroke-width="1" fill="none">
+                            <path d="M518 130H548M518 300H548M536 130V300M530 136L542 124M530 306L542 294"/>
+                        </g>
+                        <text class="fade" style="--d:3.75s" x="526" y="215" font-size="12" fill="#dfe3ff" text-anchor="middle" transform="rotate(-90 526 215)">ΔH 1200</text>
+                    </svg>
+                    <div class="toast" style="--d:3.9s" role="status">
+                        <span class="toast-icon"><img src="assets/icons/ParaConnect1.png" alt="" width="30" height="30"></span>
+                        <span><strong>ParaConnect1 — connected</strong><span>Tee + 45° pipe + elbow · two picks</span></span>
+                        <span class="toast-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                    </div>
                 </div>
-                <div class="form-group">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="facts" aria-label="BIM9_Connect at a glance">
+    <ul class="container">
+        <li><div class="num">75</div><div class="lbl">tools on one ribbon tab</div></li>
+        <li><div class="num">4</div><div class="lbl">MEP systems: pipe, duct, cable tray, conduit</div></li>
+        <li><div class="num">100<sup>+</sup></div><div class="lbl">Revit tools for AI assistants (MCP)</div></li>
+        <li><div class="num">2022–26</div><div class="lbl">Revit versions, one installer</div></li>
+    </ul>
+</section>
+
+<!-- ============ RIBBON ============ -->
+<section class="section" id="ribbon" aria-labelledby="ribbon-title">
+    <div class="container">
+        <div class="sec-head reveal">
+            <p class="eyebrow"><span class="bubble">01</span>The ribbon</p>
+            <h2 id="ribbon-title">Everything sits on one Revit tab.</h2>
+            <p class="lede">Install BIM9_Connect and a new tab appears next to Systems and Annotate. Info, Pipe and MEP are free; Modify, Check and Document unlock with a license. Click a panel to see its tools.</p>
+        </div>
+
+        <div class="ribbon-wrap reveal" id="ribbon-wrap">
+            <div class="ribbon-scroll" id="ribbon-scroll" tabindex="0" aria-label="Replica of the BIM9_Connect ribbon tab (scrolls sideways)">
+                <div class="ribbon">
+                    <div class="ribbon-tabs" aria-hidden="true">
+                        <span>Architecture</span><span>Systems</span><span>Insert</span><span>Annotate</span><span>View</span><span>Manage</span><span class="on">BIM9_Connect</span>
+                    </div>
+                    <div class="ribbon-panels">
+                        <div class="rpanel static">
+                            <span class="rpanel-body">
+                                <span class="rbig"><img src="assets/icons/CheckLicense.png" alt="">License <span class="caret">▾</span></span>
+                            </span>
+                            <span class="rpanel-name">Info <span class="tag tag-free">Free</span></span>
+                        </div>
+                        <button class="rpanel" type="button" data-panel="pipe" aria-label="Pipe panel – show its tools">
+                            <span class="rpanel-body">
+                                <span class="rbig"><img src="assets/icons/PipesByLines.png" alt="">Create <span class="caret">▾</span></span>
+                                <span class="rbig"><img src="assets/icons/ParaConnect1.png" alt="">Tee Connect <span class="caret">▾</span></span>
+                            </span>
+                            <span class="rpanel-name">Pipe <span class="tag tag-free">Free</span></span>
+                        </button>
+                        <button class="rpanel" type="button" data-panel="mep" aria-label="MEP panel – show its tools">
+                            <span class="rpanel-body">
+                                <span class="rbig"><img src="assets/icons/AutoElbow.png" alt="">Elbow Connect <span class="caret">▾</span></span>
+                                <span class="rbig"><img src="assets/icons/CreateElbows.png" alt="">Create Elbows</span>
+                                <span class="rbig"><img src="assets/icons/FamilyByCad.png" alt="">Family ByCad</span>
+                            </span>
+                            <span class="rpanel-name">MEP <span class="tag tag-free">Free</span></span>
+                        </button>
+                        <button class="rpanel" type="button" data-panel="modify" aria-label="Modify panel – show its tools">
+                            <span class="rpanel-body">
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/SpringOut.png" alt="">Spring</span><span class="rsmall"><img src="assets/icons/SplitPipe.png" alt="">Split</span><span class="rsmall"><img src="assets/icons/Break.png" alt="">Break</span></span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/SuperConnect.png" alt="">SuperConnect</span><span class="rsmall"><img src="assets/icons/AutoConnect.png" alt="">AutoConnect</span><span class="rsmall"><img src="assets/icons/Disconnect.png" alt="">Disconnect</span></span>
+                                <span class="rbig"><img src="assets/icons/Align.png" alt="">Align</span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/Arrange.png" alt="">Arrange</span><span class="rsmall"><img src="assets/icons/RotateAround.png" alt="">RotateAround</span><span class="rsmall"><img src="assets/icons/NormalRotate.png" alt="">MultiRotate</span></span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/SelectPipes.png" alt="">Select</span><span class="rsmall"><img src="assets/icons/SetSlope.png" alt="">SetSlope</span><span class="rsmall"><img src="assets/icons/DeleteFittings.png" alt="">DeleteFittings</span></span>
+                                <span class="rbig"><img src="assets/icons/SearchElements.png" alt="">Search <span class="caret">▾</span></span>
+                            </span>
+                            <span class="rpanel-name">Modify <span class="tag tag-pro">Pro</span></span>
+                        </button>
+                        <button class="rpanel" type="button" data-panel="check" aria-label="Check panel – show its tools">
+                            <span class="rpanel-body">
+                                <span class="rbig"><img src="assets/icons/CheckClash.png" alt="">Clash <span class="caret">▾</span></span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/MoveAvoid.png" alt="">MoveAvoid</span><span class="rsmall"><img src="assets/icons/RouteAvoid.png" alt="">RouteAvoid</span><span class="rsmall"><img src="assets/icons/MoveNearBy.png" alt="">MoveNearBy</span></span>
+                            </span>
+                            <span class="rpanel-name">Check <span class="tag tag-pro">Pro</span></span>
+                        </button>
+                        <button class="rpanel" type="button" data-panel="document" aria-label="Document panel – show its tools">
+                            <span class="rpanel-body">
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/ShowAll.png" alt="">ShowAll</span><span class="rsmall"><img src="assets/icons/WhoCreated.png" alt="">WhoCreated?</span><span class="rsmall"><img src="assets/icons/OwnerElements.png" alt="">OwnerElements</span></span>
+                                <span class="rbig"><img src="assets/icons/ProjectInfo.png" alt="">Project Info</span>
+                                <span class="rbig"><img src="assets/icons/GroupManager.png" alt="">Group Manager</span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/SheetWithActiveView.png" alt="">SheetCreator</span><span class="rsmall"><img src="assets/icons/SheetNumber.png" alt="">SheetNumber</span><span class="rsmall"><img src="assets/icons/ThreeDView.png" alt="">WorkOnSheet <span class="caret">▾</span></span></span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/ThreeDView.png" alt="">Create3D</span><span class="rsmall"><img src="assets/icons/ShowInPlanView.png" alt="">ShowInPlan</span><span class="rsmall"><img src="assets/icons/SetCropBox.png" alt="">Crop <span class="caret">▾</span></span></span>
+                                <span class="rbig"><img src="assets/icons/CreateTags.png" alt="">Tag And Text <span class="caret">▾</span></span>
+                                <span class="rbig"><img src="assets/icons/ToggleCad.png" alt="">Toggle <span class="caret">▾</span></span>
+                                <span class="rbig"><img src="assets/icons/ExportCAD.png" alt="">CAD <span class="caret">▾</span></span>
+                                <span class="rbig"><img src="assets/icons/CopyFromLink.png" alt="">Copy FromLink</span>
+                                <span class="rsep" aria-hidden="true"></span>
+                                <span class="rbig"><img src="assets/icons/AI.png" alt="">AI Online</span>
+                            </span>
+                            <span class="rpanel-name">Document <span class="tag tag-pro">Pro</span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="ribbon-note reveal">
+            <span><span class="tag tag-free">Free</span> no license, no time limit</span>
+            <span><span class="tag tag-pro">Pro</span> included in the 30-day trial, then with a license</span>
+            <span class="ribbon-hint">Drag sideways to see the whole tab →</span>
+        </p>
+    </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="section" id="tools" aria-labelledby="tools-title" style="padding-top:0">
+    <div class="container">
+        <div class="sec-head reveal">
+            <p class="eyebrow"><span class="bubble">02</span>Tools</p>
+            <h2 id="tools-title">75 tools, grouped like the ribbon.</h2>
+            <p class="lede">Each one replaces a sequence of manual Revit steps. Pick a panel or search by what you need to do — “tee”, “slope”, “sheet”, “clash”.</p>
+        </div>
+
+        <div class="explorer-bar reveal">
+            <div class="tabs" role="tablist" aria-label="Ribbon panels" id="tool-tabs"></div>
+            <label class="search">
+                <span class="visually-hidden">Search tools</span>
+                <svg aria-hidden="true"><use href="#i-search"/></svg>
+                <input type="search" id="tool-search" placeholder="Search 75 tools…" autocomplete="off">
+            </label>
+        </div>
+        <div id="tool-panel" role="tabpanel" aria-live="polite">
+            <noscript><p class="empty">Turn on JavaScript to browse the tool list, or watch the videos below.</p></noscript>
+        </div>
+    </div>
+</section>
+
+<!-- ============ QUALITIES ============ -->
+<section class="section qualities" aria-labelledby="q-title">
+    <div class="container">
+        <div class="sec-head reveal">
+            <p class="eyebrow"><span class="bubble">03</span>Built for production models</p>
+            <h2 id="q-title">Small details that keep a model clean.</h2>
+        </div>
+        <div class="q-grid reveal">
+            <div class="q">
+                <span class="q-num">A</span>
+                <svg aria-hidden="true"><use href="#i-layers"/></svg>
+                <h3>Every MEP curve</h3>
+                <p>Elbow, connect, split and rotate tools work on pipes, ducts, cable trays and conduits — sizes and cable-tray Service Type are carried over.</p>
+            </div>
+            <div class="q">
+                <span class="q-num">B</span>
+                <svg aria-hidden="true"><use href="#i-undo"/></svg>
+                <h3>One undo per action</h3>
+                <p>Each command runs as a single Revit transaction. If the result isn’t what you wanted, Ctrl+Z puts everything back.</p>
+            </div>
+            <div class="q">
+                <span class="q-num">C</span>
+                <svg aria-hidden="true"><use href="#i-link"/></svg>
+                <h3>Linked models included</h3>
+                <p>Clash checks, room tags, Copy From Link and the AI tools read linked Revit models and CAD files, not just the host.</p>
+            </div>
+            <div class="q">
+                <span class="q-num">D</span>
+                <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
+                <h3>Settings remembered</h3>
+                <p>Every window keeps your last inputs — diameters, offsets, title blocks, numbering — and keeps them through updates.</p>
+            </div>
+            <div class="q">
+                <span class="q-num">E</span>
+                <svg aria-hidden="true"><use href="#i-monitor"/></svg>
+                <h3>Revit 2022 to 2026</h3>
+                <p>One installer sets up every Revit version on the computer. Your team can mix versions across projects.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ AI ============ -->
+<section class="section ai on-dark" id="ai" aria-labelledby="ai-title">
+    <div class="grid-bg grid-bg-layer" aria-hidden="true"></div>
+    <div class="container ai-inner">
+        <div class="reveal">
+            <div class="sec-head" style="margin-bottom:0">
+                <p class="eyebrow"><span class="bubble">04</span>AI connection</p>
+                <h2 id="ai-title">Let your AI assistant work inside Revit.</h2>
+                <p class="lede">The AI button connects Revit to the AI app you already use, through the Model Context Protocol (MCP). Ask in plain language — the assistant reads the model and runs BIM9 tools for you.</p>
+            </div>
+            <ul class="apps" aria-label="Supported AI apps">
+                <li>Claude Desktop</li><li>Claude Code</li><li>VS Code · GitHub Copilot</li><li>Cursor</li><li>Windsurf</li><li>Gemini CLI</li><li>Cline</li><li>Kiro</li><li>Antigravity</li>
+            </ul>
+            <ul class="checks">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>100+ Revit tools.</strong> Read elements, schedules and warnings; draw pipes and ducts with fittings; place families; rename and renumber sheets; read CAD and PDF drawings.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Runs on your computer.</strong> The AI app talks to Revit over a local connection and goes offline the moment Revit closes.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>You stay in control.</strong> Every change is a normal Revit undo step, and letting the AI run its own scripts is off until you turn it on.</span></li>
+            </ul>
+        </div>
+        <div class="chat reveal" style="--rd:.1s" aria-label="Example conversation with an AI assistant">
+            <div class="chat-bar"><span>Claude · bim9-revit</span><span class="live">Revit online</span></div>
+            <div class="chat-body">
+                <div class="msg user">Rename the plumbing sheets to uppercase and renumber them from P-101.</div>
+                <div class="call"><code>bim9_rename</code> sheets · letter_case: upper<span class="ok">✓ 18 renamed</span></div>
+                <div class="call"><code>bim9_renumber_sheets</code> sequence · P-101<span class="ok">✓ P-101 → P-118</span></div>
+                <div class="msg bot">Done — 18 plumbing sheets renamed and renumbered P-101 to P-118. Want the new sheet list in Excel?</div>
+                <div class="msg user">Yes. Then check the plumbing model for open pipe ends.</div>
+                <div class="call"><code>bim9_export_sheet_list</code> xlsx<span class="ok">✓ saved</span></div>
+                <div class="call"><code>bim9_check_fittings</code><span class="ok">✓ 3 open ends</span></div>
+            </div>
+            <p class="chat-note">Example session. Results depend on your model and AI app.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="section" id="plans" aria-labelledby="plans-title">
+    <div class="container">
+        <div class="sec-head center reveal">
+            <p class="eyebrow"><span class="bubble">05</span>Plans</p>
+            <h2 id="plans-title">Start free. Unlock the rest when you need it.</h2>
+            <p class="lede">The first time Revit starts with BIM9_Connect, every tool is unlocked for 30 days. After that, Pipe and MEP stay free.</p>
+        </div>
+        <div class="plans">
+            <article class="plan reveal">
+                <p class="plan-name">Free</p>
+                <p class="plan-price">$0 <small>no time limit</small></p>
+                <p>The Info, Pipe and MEP panels — no license needed.</p>
+                <ul class="checks light">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>12 pipe tools</strong> — tee connections, siphons, clean-outs, pipes from lines</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>7 MEP tools</strong> — 45° and 90° elbows for pipe, duct, cable tray and conduit</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Includes <strong>FamilyByCad</strong> — place families at CAD blocks or texts</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>New versions as they come out</span></li>
+                </ul>
+                <a class="btn btn-outline btn-block" href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg>Download free</a>
+            </article>
+            <article class="plan pro reveal" style="--rd:.08s">
+                <span class="plan-flag">30-day free trial</span>
+                <p class="plan-name">Pro</p>
+                <p class="plan-price">All 75 tools</p>
+                <p>Everything in Free, plus the Modify, Check and Document panels and the AI connection.</p>
+                <ul class="checks light">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Modify</strong> — SuperConnect, AutoConnect, slope, split, rotate, arrange (15 tools)</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Check</strong> — clash checks with linked models and avoid tools (7 tools)</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Document</strong> — sheets, viewports, tags, crops, CAD export (34 tools)</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>AI</strong> — Claude, Copilot, Cursor and more inside Revit</span></li>
+                </ul>
+                <a class="btn btn-primary btn-block" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">
+                    <svg aria-hidden="true"><use href="#i-store"/></svg>Buy on Autodesk App Store
+                </a>
+                <p class="plan-foot">Prices and billing are shown on the Autodesk App Store.</p>
+            </article>
+        </div>
+        <p class="plans-note reveal">Bought on the Autodesk App Store? Sign in to your Autodesk account in Revit and BIM9_Connect unlocks automatically. Have a BIM9 license key? Enter it under <code>Info › License › ActivateLicense</code>.</p>
+    </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section class="section videos" id="videos" aria-labelledby="videos-title">
+    <div class="container">
+        <div class="sec-head reveal">
+            <p class="eyebrow"><span class="bubble">06</span>Videos</p>
+            <h2 id="videos-title">See the tools on real models.</h2>
+        </div>
+
+        <div class="video-feature reveal">
+            <button class="vthumb big" type="button" data-video="6sB0jzgIq5Y" data-title="BIM9_Connect introduction">
+                <img src="https://i.ytimg.com/vi/6sB0jzgIq5Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="visually-hidden">Play: BIM9_Connect introduction</span>
+            </button>
+            <div>
+                <p class="eyebrow" style="margin-bottom:12px">Start here</p>
+                <h3>BIM9_Connect introduction</h3>
+                <p class="vf-text">A tour of the ribbon and the tools MEP modellers use most. Shorter videos for single tools are below.</p>
+                <a class="btn btn-outline" href="https://www.youtube.com/channel/UCwtIBuD_tgWbBXmecSv-GUA" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube channel
+                </a>
+            </div>
+        </div>
+
+        <div class="video-grid">
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="OgTnvDWnid0" data-title="ParaConnect – connect two parallel pipes"><img src="https://i.ytimg.com/vi/OgTnvDWnid0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>ParaConnect — connect two parallel pipes</h3><p>Pipe · Tee Connect</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="NrFmdxjenMI" data-title="PerpenConnect – perpendicular pipes with a large elevation difference"><img src="https://i.ytimg.com/vi/NrFmdxjenMI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>PerpenConnect — perpendicular pipes, large elevation difference</h3><p>Pipe · Tee Connect</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="uzHbc8VpVsM" data-title="Connect pipes with elbows 300 mm apart"><img src="https://i.ytimg.com/vi/uzHbc8VpVsM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Connect pipes with elbows 300 mm apart</h3><p>MEP · Elbow Connect</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="ovFT0Pg-AO0" data-title="Turn a 90° elbow into 45° elbows"><img src="https://i.ytimg.com/vi/ovFT0Pg-AO0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Turn a 90° elbow into 45° elbows</h3><p>MEP · Elbow Connect</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="0ZvDSGyE5Sw" data-title="Delete fittings and reconnect the pipes"><img src="https://i.ytimg.com/vi/0ZvDSGyE5Sw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Delete fittings and reconnect the pipes</h3><p>Modify · DeleteFittings</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="1oXhVDAHU_U" data-title="Rotate elements around an axis"><img src="https://i.ytimg.com/vi/1oXhVDAHU_U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Rotate elements around an axis</h3><p>Modify · RotateAround</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="j3xr4g16mQ4" data-title="Search elements"><img src="https://i.ytimg.com/vi/j3xr4g16mQ4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Search elements by name or sample</h3><p>Modify · SearchElements</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="CajF_iKtAwI" data-title="Check clashes and solve them"><img src="https://i.ytimg.com/vi/CajF_iKtAwI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Check clashes and solve them</h3><p>Check · CheckClash</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="2iKeqVSqcXM" data-title="Create many sheets from selected views"><img src="https://i.ytimg.com/vi/2iKeqVSqcXM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Create many sheets from selected views</h3><p>Document · SheetCreator</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="U1Zl4_RdPmA" data-title="Create a sheet from the active view"><img src="https://i.ytimg.com/vi/U1Zl4_RdPmA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Create a sheet from the active view</h3><p>Document · SheetCreator</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="mKzQXznkQlM" data-title="ExtraCallout and ExtraSection"><img src="https://i.ytimg.com/vi/mKzQXznkQlM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Callouts and sections directly on a sheet</h3><p>Document · ExtraCallout / ExtraSection</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="H9-jNe9hKuE" data-title="ExportCAD – export many sheets into one CAD file"><img src="https://i.ytimg.com/vi/H9-jNe9hKuE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Export many sheets into one CAD file</h3><p>Document · ExportCAD</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="section" id="download" aria-labelledby="download-title">
+    <div class="container">
+        <div class="download-card reveal">
+            <div class="grid-bg grid-bg-layer" aria-hidden="true"></div>
+            <div class="on-dark">
+                <p class="eyebrow"><span class="bubble">07</span>Download</p>
+                <h2 id="download-title">Get BIM9_Connect v4.0.5</h2>
+                <p class="lede">One installer for Revit 2022 to 2026. Pipe and MEP tools are free; everything else runs free for 30 days.</p>
+                <div class="dl-actions">
+                    <a class="btn btn-primary" href="https://github.com/bim9solution/BIM9_Connect_Purchase/releases/download/BIM9_Connect/BIM9_Connect_Setup.rar" data-track="download">
+                        <svg aria-hidden="true"><use href="#i-download"/></svg>Download v4.0.5
+                    </a>
+                    <a class="btn btn-ghost-dark" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">
+                        Buy a license<svg aria-hidden="true"><use href="#i-external"/></svg>
+                    </a>
+                </div>
+                <p class="dl-meta">BIM9_Connect_Setup.rar · Windows 10/11 64-bit · Autodesk Revit 2022–2026</p>
+            </div>
+            <ol class="steps" aria-label="How to install">
+                <li><span><strong>Download and extract</strong><span>Unpack BIM9_Connect_Setup.rar to any folder.</span></span></li>
+                <li><span><strong>Close Revit and run the installer</strong><span>It installs for every Revit version on the computer.</span></span></li>
+                <li><span><strong>Open Revit</strong><span>The BIM9_Connect tab is on the ribbon, with every tool unlocked for 30 days.</span></span></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="container faq-wrap">
+        <div class="sec-head reveal">
+            <p class="eyebrow"><span class="bubble">08</span>FAQ</p>
+            <h2 id="faq-title">Questions before you install.</h2>
+            <p class="lede">Something not covered here? <a href="#contact">Send us a message</a>.</p>
+        </div>
+        <div class="faq reveal">
+            <details>
+                <summary>Which Revit versions are supported?</summary>
+                <div class="answer"><p>Autodesk Revit 2022, 2023, 2024, 2025 and 2026 on Windows 10 or 11 (64-bit). One installer sets up all of them.</p></div>
+            </details>
+            <details>
+                <summary>What is free, and what needs a license?</summary>
+                <div class="answer"><p>The Info, Pipe and MEP panels are free with no time limit. The Modify, Check and Document panels and the AI connection need a license.</p><p>The first time Revit starts with BIM9_Connect, every tool is unlocked for 30 days so you can try everything.</p></div>
+            </details>
+            <details>
+                <summary>How do I buy and activate a license?</summary>
+                <div class="answer"><p>Buy BIM9_Connect on the <a href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">Autodesk App Store</a>, then sign in to the same Autodesk account in Revit — the tools unlock automatically.</p><p>If you received a BIM9 license key, open <code>Info › License › ActivateLicense</code> on the BIM9_Connect tab and paste it in. <code>CheckLicense</code> shows your current status.</p></div>
+            </details>
+            <details>
+                <summary>Do the tools work with ducts, cable trays and conduits?</summary>
+                <div class="answer"><p>Yes. The MEP panel and most Modify and Check tools work on pipes, ducts, cable trays and conduits alike. The Pipe panel (tee connections, siphons, clean-outs) is made for pipes.</p></div>
+            </details>
+            <details>
+                <summary>Does my model leave my computer?</summary>
+                <div class="answer"><p>No — the tools run inside Revit on your computer. BIM9_Connect only goes online to check your license and look for updates.</p><p>The AI connection is also local: the AI app on your computer talks to Revit directly. What that app sends to its own service is set by the app you choose.</p></div>
+            </details>
+            <details>
+                <summary>How do I update or uninstall?</summary>
+                <div class="answer"><p>BIM9_Connect tells you when a new version is available; you can also download it here and run the installer again. To remove it, open Windows Settings › Apps, find BIM9_Connect and choose Uninstall.</p></div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about" aria-labelledby="about-title">
+    <div class="container about-inner">
+        <figure class="photo reveal">
+            <img src="assets/img/mep-ceiling.jpg" alt="Exposed ducts, pipes and hangers under a ceiling" loading="lazy" width="960" height="1280">
+            <figcaption>FIELD · Ducts, pipes and hangers — the work BIM9_Connect is built around</figcaption>
+        </figure>
+        <div class="reveal" style="--rd:.08s">
+            <p class="eyebrow"><span class="bubble">09</span>About</p>
+            <h2 id="about-title">Made by engineers who model MEP in Revit.</h2>
+            <p class="about-text">BIM9_Connect is developed by BIM9 Solution, a BIM and MEP engineering team. Each tool started as a repetitive task on a real project — re-drawing a tee at a different elevation, renumbering a hundred sheets, chasing open pipe ends before a deadline — and was turned into a click or two.</p>
+            <p class="about-text">We keep adding tools from what users ask for. If something in your workflow takes too many steps, tell us.</p>
+            <ul class="checks light">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Regular updates, announced inside Revit</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Video tutorials for the main tools</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Direct support by email from the people who write the code</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-inner">
+        <div class="reveal">
+            <div class="sec-head" style="margin-bottom:0">
+                <p class="eyebrow"><span class="bubble">10</span>Contact</p>
+                <h2 id="contact-title">Questions, licenses or a tool idea?</h2>
+                <p class="lede">Write to us — we read every message and reply by email.</p>
+            </div>
+            <div class="contact-cards">
+                <a class="ccard" href="mailto:bim9solution@gmail.com">
+                    <span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+                    <span><small>Email</small><strong>bim9solution@gmail.com</strong></span>
+                </a>
+                <a class="ccard" href="https://www.youtube.com/channel/UCwtIBuD_tgWbBXmecSv-GUA" target="_blank" rel="noopener">
+                    <span class="ci"><svg aria-hidden="true"><use href="#i-youtube"/></svg></span>
+                    <span><small>Tutorials</small><strong>YouTube channel</strong></span>
+                </a>
+                <a class="ccard" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">
+                    <span class="ci"><svg aria-hidden="true"><use href="#i-store"/></svg></span>
+                    <span><small>Buy</small><strong>Autodesk App Store</strong></span>
+                </a>
+            </div>
+        </div>
+
+        <form class="form reveal" id="contact-form" novalidate style="--rd:.08s">
+            <!-- Honeypot: hidden anti-spam field. Real users never see or fill this. -->
+            <div class="honeypot" aria-hidden="true">
+                <label for="honey">Leave this field empty</label>
+                <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" required></textarea>
-                </div>
-                <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
-                <p id="form-status" style="margin-top:12px;text-align:center;font-weight:600;display:none;"></p>
-            </form>
-        </div>
-    </section>
-
-    <footer>
-        <div class="stats-bar">
-            <div class="stat-item">
-                <div class="stat-number" id="pageVisits">Loading...</div>
-                <div class="stat-label">Page Visits</div>
             </div>
-            <div class="stat-item">
-                <div class="stat-number" id="downloadCount">Loading...</div>
-                <div class="stat-label">Downloads</div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="company">Company <span class="opt">(optional)</span></label>
+                    <input type="text" id="company" name="company" autocomplete="organization">
+                </div>
+                <div class="field">
+                    <label for="phone">Phone <span class="opt">(optional)</span></label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel">
+                </div>
+            </div>
+            <div class="field">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                    <option>License &amp; purchase</option>
+                    <option>Technical support</option>
+                    <option>Feature request</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="Revit version, what you were doing, what happened…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Send message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-fine">We only use your details to answer you.</p>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (drawing title block) ============ -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="titleblock">
+            <div class="tb-cell tb-big">
+                <a class="brand" href="#home">
+                    <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+                    <span>BIM9_Connect</span>
+                </a>
+                <p>Revit add-in for MEP connections, clash checks and documentation, by BIM9 Solution.</p>
+            </div>
+            <div class="tb-cell">
+                <p class="tb-label">Product</p>
+                <ul><li><a href="#tools">Tools</a></li><li><a href="#ai">AI connection</a></li><li><a href="#plans">Plans</a></li><li><a href="#download">Download</a></li></ul>
+            </div>
+            <div class="tb-cell">
+                <p class="tb-label">Learn</p>
+                <ul><li><a href="#videos">Videos</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://www.youtube.com/channel/UCwtIBuD_tgWbBXmecSv-GUA" target="_blank" rel="noopener">YouTube</a></li></ul>
+            </div>
+            <div class="tb-cell">
+                <p class="tb-label">Contact</p>
+                <ul><li><a href="mailto:bim9solution@gmail.com">bim9solution@gmail.com</a></li><li><a href="#contact">Contact form</a></li><li><a href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">Autodesk App Store</a></li></ul>
+            </div>
+            <div class="tb-cell">
+                <p class="tb-label">Version</p>
+                <p class="tb-value">v4.0.5</p>
+            </div>
+            <div class="tb-cell">
+                <p class="tb-label">Revit</p>
+                <p class="tb-value">2022 – 2026</p>
+            </div>
+            <div class="tb-cell">
+                <p class="tb-label">Drawing no.</p>
+                <p class="tb-value">BIM9-A-001</p>
             </div>
         </div>
-        <p style="margin-top: 1rem;">&copy; <span id="year"></span> BIM9_Connect. All rights reserved.</p>
-        <p>Email: <a href="mailto:bim9solution@gmail.com" style="color:#fff;">bim9solution@gmail.com</a></p>
-    </footer>
+        <div class="foot-legal">
+            <span>&copy; <span id="year">2026</span> BIM9 Solution. All rights reserved.</span>
+            <span>Autodesk and Revit are registered trademarks of Autodesk, Inc.</span>
+        </div>
+    </div>
+</footer>
 
-    <script>
-        // Counter API Configuration
-        const NAMESPACE = 'bim9connect';
-        const PAGE_VISITS_KEY = 'page-visits';
-        const DOWNLOADS_KEY = 'downloads';
+<dialog class="player" id="player" aria-label="Video player">
+    <button class="player-close" type="button" id="player-close" aria-label="Close video"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="player-frame" id="player-frame"></div>
+</dialog>
 
-        // Initialize counters on page load
-        window.addEventListener('load', function() {
-            // Update copyright year dynamically
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            // Increment page visit counter
-            fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${PAGE_VISITS_KEY}`)
-                .then(res => res.json())
-                .then(data => {
-                    document.getElementById('pageVisits').textContent = data.value.toLocaleString();
-                })
-                .catch(err => {
-                    document.getElementById('pageVisits').textContent = '--';
-                    console.error('Error tracking page visits:', err);
-                });
-
-            // Get current download count
-            fetch(`https://api.countapi.xyz/get/${NAMESPACE}/${DOWNLOADS_KEY}`)
-                .then(res => res.json())
-                .then(data => {
-                    document.getElementById('downloadCount').textContent = data.value.toLocaleString();
-                })
-                .catch(err => {
-                    document.getElementById('downloadCount').textContent = '--';
-                    console.error('Error getting download count:', err);
-                });
-        });
-
-        // Track download button clicks
-        function trackDownload() {
-            fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${DOWNLOADS_KEY}`)
-                .then(res => res.json())
-                .then(data => {
-                    document.getElementById('downloadCount').textContent = data.value.toLocaleString();
-                })
-                .catch(err => {
-                    console.error('Error tracking download:', err);
-                });
-            
-            // Also track with Google Analytics if configured
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'download', {
-                    'event_category': 'Downloads',
-                    'event_label': 'BIM9_Connect_Setup.msi',
-                    'value': 1
-                });
-            }
-        }
-
-        async function handleSubmit(event) {
-            event.preventDefault();
-            const form = event.target;
-            const btn = document.getElementById('submit-btn');
-            const status = document.getElementById('form-status');
-
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
-            status.style.display = 'none';
-
-            // Honeypot spam check: if a bot filled the hidden field, fake a success
-            // but never actually send the message.
-            if (document.getElementById('honey').value) {
-                status.style.color = '#4CAF50';
-                status.textContent = 'Thank you! We will respond as soon as possible.';
-                status.style.display = 'block';
-                btn.disabled = false;
-                btn.textContent = 'Send Message';
-                return;
-            }
-
-            const payload = {
-                name: form.name.value,
-                email: form.email.value,
-                phone: form.phone.value,
-                message: form.message.value,
-                _subject: `BIM9_Connect contact from ${form.name.value}`,
-            };
-
-            const subject = encodeURIComponent(`BIM9_Connect contact from ${payload.name}`);
-            const body = encodeURIComponent(
-                `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\n\nMessage:\n${payload.message}`
-            );
-            const mailtoUrl = `mailto:bim9solution@gmail.com?subject=${subject}&body=${body}`;
-
-            try {
-                const res = await fetch('https://formsubmit.co/ajax/bim9solution@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(payload),
-                });
-
-                if (res.ok) {
-                    status.style.color = '#4CAF50';
-                    status.textContent = 'Thank you! We will respond as soon as possible.';
-                    form.reset();
-                } else {
-                    window.location.href = mailtoUrl;
-                    status.style.color = '#667eea';
-                    status.textContent = 'Opening your email app to send the message.';
-                }
-            } catch {
-                window.location.href = mailtoUrl;
-                status.style.color = '#667eea';
-                status.textContent = 'Opening your email app to send the message.';
-            } finally {
-                status.style.display = 'block';
-                btn.disabled = false;
-                btn.textContent = 'Send Message';
-            }
-        }
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                if (!this.hasAttribute('download')) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth'
-                        });
-                    }
-                }
-            });
-        });
-    </script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

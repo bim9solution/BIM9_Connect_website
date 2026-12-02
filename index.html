@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BIM9_Connect – Revit add-in for MEP connections, clash checks and sheets</title>
-    <meta name="description" content="BIM9_Connect adds 75 tools to Autodesk Revit 2022–2026: one-click tee and elbow connections for pipes, ducts, cable trays and conduits, clash checks with linked models, sheets, tags, CAD export and an AI connection. Pipe and MEP tools are free.">
+    <meta name="description" content="BIM9_Connect adds 79 tools to Autodesk Revit 2022–2026: one-click tee and elbow connections for pipes, ducts, cable trays and conduits, clash checks with linked models, sheets, tags, CAD export and an AI connection. Pipe and MEP tools are free.">
     <meta name="theme-color" content="#060a1a">
     <link rel="canonical" href="https://bim9connect.us/">
 
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BIM9_Connect">
     <meta property="og:title" content="BIM9_Connect – Revit add-in for MEP engineers">
-    <meta property="og:description" content="75 Revit tools for MEP connections, clash checks and documentation. Pipe and MEP tools free, 30-day trial of everything else.">
+    <meta property="og:description" content="79 Revit tools for MEP connections, clash checks and documentation. Pipe and MEP tools free, 30-day trial of everything else.">
     <meta property="og:url" content="https://bim9connect.us/">
     <meta property="og:image" content="https://bim9connect.us/assets/img/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -47,9 +47,9 @@
       "applicationCategory": "DesignApplication",
       "applicationSubCategory": "Autodesk Revit add-in",
       "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-      "softwareVersion": "4.0.5",
+      "softwareVersion": "4.1.4",
       "softwareRequirements": "Autodesk Revit 2022, 2023, 2024, 2025 or 2026",
-      "description": "Revit add-in with 75 tools for MEP connections, clash checks and documentation.",
+      "description": "Revit add-in with 79 tools for MEP connections, clash checks and documentation.",
       "url": "https://bim9connect.us/",
       "image": "https://bim9connect.us/assets/img/og-image.png",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Pipe and MEP tools free; 30-day trial of all tools" },
@@ -115,9 +115,9 @@
 <section class="hero" id="home">
     <div class="container hero-inner">
         <div class="hero-copy">
-            <span class="pill"><span class="dot" aria-hidden="true"></span>v4.0.5<span class="sep" aria-hidden="true"></span>Revit 2022 – 2026</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span>v4.1.4<span class="sep" aria-hidden="true"></span>Revit 2022 – 2026</span>
             <h1>Connect, check and document MEP — <em>in one click.</em></h1>
-            <p class="hero-sub">BIM9_Connect adds 75 tools to the Revit ribbon: tees and elbows for pipes, ducts, cable trays and conduits, clash checks across linked models, sheets, tags and CAD export — plus a connection that lets AI assistants work in your model.</p>
+            <p class="hero-sub">BIM9_Connect adds 79 tools to the Revit ribbon: tees and elbows for pipes, ducts, cable trays and conduits, clash checks across linked models, sheets, tags and CAD export — plus a connection that lets AI assistants work in your model.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="#download">
                     <svg aria-hidden="true"><use href="#i-download"/></svg>Download free
@@ -216,7 +216,7 @@
 <!-- ============ FACTS ============ -->
 <section class="facts" aria-label="BIM9_Connect at a glance">
     <ul class="container">
-        <li><div class="num">75</div><div class="lbl">tools on one ribbon tab</div></li>
+        <li><div class="num">79</div><div class="lbl">tools on one ribbon tab</div></li>
         <li><div class="num">4</div><div class="lbl">MEP systems: pipe, duct, cable tray, conduit</div></li>
         <li><div class="num">100<sup>+</sup></div><div class="lbl">Revit tools for AI assistants (MCP)</div></li>
         <li><div class="num">2022–26</div><div class="lbl">Revit versions, one installer</div></li>
@@ -229,7 +229,7 @@
         <div class="sec-head reveal">
             <p class="eyebrow"><span class="bubble">01</span>The ribbon</p>
             <h2 id="ribbon-title">Everything sits on one Revit tab.</h2>
-            <p class="lede">Install BIM9_Connect and a new tab appears next to Systems and Annotate. Info, Pipe and MEP are free; Modify, Check and Document unlock with a license. Click a panel to see its tools.</p>
+            <p class="lede">Install BIM9_Connect and a new tab appears next to Systems and Annotate. Info, Pipe and MEP are free; Modify, Coordination and Document unlock with a license. Click a panel to see its tools.</p>
         </div>
 
         <div class="ribbon-wrap reveal" id="ribbon-wrap">
@@ -271,20 +271,21 @@
                             </span>
                             <span class="rpanel-name">Modify <span class="tag tag-pro">Pro</span></span>
                         </button>
-                        <button class="rpanel" type="button" data-panel="check" aria-label="Check panel – show its tools">
+                        <button class="rpanel" type="button" data-panel="coordination" aria-label="Coordination panel – show its tools">
                             <span class="rpanel-body">
                                 <span class="rbig"><img src="assets/icons/CheckClash.png" alt="">Clash <span class="caret">▾</span></span>
+                                <span class="rbig"><img src="assets/icons/ShowInPlanView.png" alt="">Show OnPlan</span>
                                 <span class="rstack"><span class="rsmall"><img src="assets/icons/MoveAvoid.png" alt="">MoveAvoid</span><span class="rsmall"><img src="assets/icons/RouteAvoid.png" alt="">RouteAvoid</span><span class="rsmall"><img src="assets/icons/MoveNearBy.png" alt="">MoveNearBy</span></span>
                             </span>
-                            <span class="rpanel-name">Check <span class="tag tag-pro">Pro</span></span>
+                            <span class="rpanel-name">Coordination <span class="tag tag-pro">Pro</span></span>
                         </button>
                         <button class="rpanel" type="button" data-panel="document" aria-label="Document panel – show its tools">
                             <span class="rpanel-body">
                                 <span class="rstack"><span class="rsmall"><img src="assets/icons/ShowAll.png" alt="">ShowAll</span><span class="rsmall"><img src="assets/icons/WhoCreated.png" alt="">WhoCreated?</span><span class="rsmall"><img src="assets/icons/OwnerElements.png" alt="">OwnerElements</span></span>
                                 <span class="rbig"><img src="assets/icons/ProjectInfo.png" alt="">Project Info</span>
-                                <span class="rbig"><img src="assets/icons/GroupManager.png" alt="">Group Manager</span>
+                                <span class="rbig"><img src="assets/icons/GroupManager.png" alt="">Manager <span class="caret">▾</span></span>
                                 <span class="rstack"><span class="rsmall"><img src="assets/icons/SheetWithActiveView.png" alt="">SheetCreator</span><span class="rsmall"><img src="assets/icons/SheetNumber.png" alt="">SheetNumber</span><span class="rsmall"><img src="assets/icons/ThreeDView.png" alt="">WorkOnSheet <span class="caret">▾</span></span></span>
-                                <span class="rstack"><span class="rsmall"><img src="assets/icons/ThreeDView.png" alt="">Create3D</span><span class="rsmall"><img src="assets/icons/ShowInPlanView.png" alt="">ShowInPlan</span><span class="rsmall"><img src="assets/icons/SetCropBox.png" alt="">Crop <span class="caret">▾</span></span></span>
+                                <span class="rstack"><span class="rsmall"><img src="assets/icons/ThreeDView.png" alt="">Create3D</span><span class="rsmall"><img src="assets/icons/DuplicateView.png" alt="">DuplicateView</span><span class="rsmall"><img src="assets/icons/SetCropBox.png" alt="">Crop <span class="caret">▾</span></span></span>
                                 <span class="rbig"><img src="assets/icons/CreateTags.png" alt="">Tag And Text <span class="caret">▾</span></span>
                                 <span class="rbig"><img src="assets/icons/ToggleCad.png" alt="">Toggle <span class="caret">▾</span></span>
                                 <span class="rbig"><img src="assets/icons/ExportCAD.png" alt="">CAD <span class="caret">▾</span></span>
@@ -311,7 +312,7 @@
     <div class="container">
         <div class="sec-head reveal">
             <p class="eyebrow"><span class="bubble">02</span>Tools</p>
-            <h2 id="tools-title">75 tools, grouped like the ribbon.</h2>
+            <h2 id="tools-title">79 tools, grouped like the ribbon.</h2>
             <p class="lede">Each one replaces a sequence of manual Revit steps. Pick a panel or search by what you need to do — “tee”, “slope”, “sheet”, “clash”.</p>
         </div>
 
@@ -320,7 +321,7 @@
             <label class="search">
                 <span class="visually-hidden">Search tools</span>
                 <svg aria-hidden="true"><use href="#i-search"/></svg>
-                <input type="search" id="tool-search" placeholder="Search 75 tools…" autocomplete="off">
+                <input type="search" id="tool-search" placeholder="Search 79 tools…" autocomplete="off">
             </label>
         </div>
         <div id="tool-panel" role="tabpanel" aria-live="polite">
@@ -430,12 +431,12 @@
             <article class="plan pro reveal" style="--rd:.08s">
                 <span class="plan-flag">30-day free trial</span>
                 <p class="plan-name">Pro</p>
-                <p class="plan-price">All 75 tools</p>
-                <p>Everything in Free, plus the Modify, Check and Document panels and the AI connection.</p>
+                <p class="plan-price">All 79 tools</p>
+                <p>Everything in Free, plus the Modify, Coordination and Document panels and the AI connection.</p>
                 <ul class="checks light">
                     <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Modify</strong> — SuperConnect, AutoConnect, slope, split, rotate, arrange (15 tools)</span></li>
-                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Check</strong> — clash checks with linked models and avoid tools (7 tools)</span></li>
-                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Document</strong> — sheets, viewports, tags, crops, CAD export (34 tools)</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Coordination</strong> — clash checks with linked models, ShowOnPlan and avoid tools (8 tools)</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Document</strong> — sheets, views, templates, callouts, tags, crops, CAD export (37 tools)</span></li>
                     <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>AI</strong> — Claude, Copilot, Cursor and more inside Revit</span></li>
                 </ul>
                 <a class="btn btn-primary btn-block" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">
@@ -480,7 +481,7 @@
             <div class="vcard reveal"><button class="vthumb" type="button" data-video="0ZvDSGyE5Sw" data-title="Delete fittings and reconnect the pipes"><img src="https://i.ytimg.com/vi/0ZvDSGyE5Sw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Delete fittings and reconnect the pipes</h3><p>Modify · DeleteFittings</p></div>
             <div class="vcard reveal"><button class="vthumb" type="button" data-video="1oXhVDAHU_U" data-title="Rotate elements around an axis"><img src="https://i.ytimg.com/vi/1oXhVDAHU_U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Rotate elements around an axis</h3><p>Modify · RotateAround</p></div>
             <div class="vcard reveal"><button class="vthumb" type="button" data-video="j3xr4g16mQ4" data-title="Search elements"><img src="https://i.ytimg.com/vi/j3xr4g16mQ4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Search elements by name or sample</h3><p>Modify · SearchElements</p></div>
-            <div class="vcard reveal"><button class="vthumb" type="button" data-video="CajF_iKtAwI" data-title="Check clashes and solve them"><img src="https://i.ytimg.com/vi/CajF_iKtAwI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Check clashes and solve them</h3><p>Check · CheckClash</p></div>
+            <div class="vcard reveal"><button class="vthumb" type="button" data-video="CajF_iKtAwI" data-title="Check clashes and solve them"><img src="https://i.ytimg.com/vi/CajF_iKtAwI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Check clashes and solve them</h3><p>Coordination · CheckClash</p></div>
             <div class="vcard reveal"><button class="vthumb" type="button" data-video="2iKeqVSqcXM" data-title="Create many sheets from selected views"><img src="https://i.ytimg.com/vi/2iKeqVSqcXM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Create many sheets from selected views</h3><p>Document · SheetCreator</p></div>
             <div class="vcard reveal"><button class="vthumb" type="button" data-video="U1Zl4_RdPmA" data-title="Create a sheet from the active view"><img src="https://i.ytimg.com/vi/U1Zl4_RdPmA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Create a sheet from the active view</h3><p>Document · SheetCreator</p></div>
             <div class="vcard reveal"><button class="vthumb" type="button" data-video="mKzQXznkQlM" data-title="ExtraCallout and ExtraSection"><img src="https://i.ytimg.com/vi/mKzQXznkQlM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vplay" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="visually-hidden">Play</span></button><h3>Callouts and sections directly on a sheet</h3><p>Document · ExtraCallout / ExtraSection</p></div>
@@ -496,11 +497,11 @@
             <div class="grid-bg grid-bg-layer" aria-hidden="true"></div>
             <div class="on-dark">
                 <p class="eyebrow"><span class="bubble">07</span>Download</p>
-                <h2 id="download-title">Get BIM9_Connect v4.0.5</h2>
+                <h2 id="download-title">Get BIM9_Connect v4.1.4</h2>
                 <p class="lede">One installer for Revit 2022 to 2026. Pipe and MEP tools are free; everything else runs free for 30 days.</p>
                 <div class="dl-actions">
                     <a class="btn btn-primary" href="https://github.com/bim9solution/BIM9_Connect_Purchase/releases/download/BIM9_Connect/BIM9_Connect_Setup.rar" data-track="download">
-                        <svg aria-hidden="true"><use href="#i-download"/></svg>Download v4.0.5
+                        <svg aria-hidden="true"><use href="#i-download"/></svg>Download v4.1.4
                     </a>
                     <a class="btn btn-ghost-dark" href="https://marketplace.autodesk.com/apps/d738e66f-9189-4e0e-bfb4-5bc62311510b?priceId=fba65253-9982-424c-83ae-1a507ea9babf" target="_blank" rel="noopener" data-track="purchase">
                         Buy a license<svg aria-hidden="true"><use href="#i-external"/></svg>
@@ -532,7 +533,7 @@
             </details>
             <details>
                 <summary>What is free, and what needs a license?</summary>
-                <div class="answer"><p>The Info, Pipe and MEP panels are free with no time limit. The Modify, Check and Document panels and the AI connection need a license.</p><p>The first time Revit starts with BIM9_Connect, every tool is unlocked for 30 days so you can try everything.</p></div>
+                <div class="answer"><p>The Info, Pipe and MEP panels are free with no time limit. The Modify, Coordination and Document panels and the AI connection need a license.</p><p>The first time Revit starts with BIM9_Connect, every tool is unlocked for 30 days so you can try everything.</p></div>
             </details>
             <details>
                 <summary>How do I buy and activate a license?</summary>
@@ -540,7 +541,7 @@
             </details>
             <details>
                 <summary>Do the tools work with ducts, cable trays and conduits?</summary>
-                <div class="answer"><p>Yes. The MEP panel and most Modify and Check tools work on pipes, ducts, cable trays and conduits alike. The Pipe panel (tee connections, siphons, clean-outs) is made for pipes.</p></div>
+                <div class="answer"><p>Yes. The MEP panel and most Modify and Coordination tools work on pipes, ducts, cable trays and conduits alike. The Pipe panel (tee connections, siphons, clean-outs) is made for pipes.</p></div>
             </details>
             <details>
                 <summary>Does my model leave my computer?</summary>
@@ -673,7 +674,7 @@
             </div>
             <div class="tb-cell">
                 <p class="tb-label">Version</p>
-                <p class="tb-value">v4.0.5</p>
+                <p class="tb-value">v4.1.4</p>
             </div>
             <div class="tb-cell">
                 <p class="tb-label">Revit</p>

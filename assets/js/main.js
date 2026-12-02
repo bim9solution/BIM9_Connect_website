@@ -11,8 +11,8 @@
         { id: 'pipe', name: 'Pipe', free: true, blurb: 'Create plumbing parts and connect pipes with tees — every connection keeps the branch slope.' },
         { id: 'mep', name: 'MEP', free: true, blurb: 'Elbow tools that work on pipes, ducts, cable trays and conduits, plus family placement from CAD.' },
         { id: 'modify', name: 'Modify', free: false, blurb: 'Connect, split, slope, rotate and arrange runs — and find elements fast.' },
-        { id: 'check', name: 'Check', free: false, blurb: 'Clash checks across host and linked models, and tools that move runs out of the way.' },
-        { id: 'document', name: 'Document', free: false, blurb: 'Sheets, viewports, tags, crops, CAD links and exports — plus model reports and the AI connection.' }
+        { id: 'coordination', name: 'Coordination', free: false, blurb: 'Clash checks across host and linked models, jump to a plan view, and tools that move runs out of the way.' },
+        { id: 'document', name: 'Document', free: false, blurb: 'Sheets, views, templates, callouts, tags, crops, CAD links and exports — plus model reports and the AI connection.' }
     ];
 
     var TOOLS = [
@@ -23,7 +23,7 @@
         { p: 'pipe', n: 'PerpenConnect2', i: 'PerpenConnect2', d: 'Rebuild the branch perpendicular to the main and join them with a tee and an elbow.' },
         { p: 'pipe', n: 'AlignConnect 1 & 2', i: 'AlignConnect1', d: 'Align a branch pipe with the main pipe and connect it with a tee — branch slope kept.', c: 2 },
         { p: 'pipe', n: 'CrossConnect', i: 'CrossConnect', d: 'Bridge the nearest points of two pipes with a new pipe and a tee on each.' },
-        { p: 'pipe', n: 'PipesByLines', i: 'PipesByLines', d: 'Turn picked lines into pipes, with the diameter, system, type and level you used last.' },
+        { p: 'pipe', n: 'PipesByLines', i: 'PipesByLines', d: 'Turn picked Revit or CAD lines into pipes — at a height above the level and with a slope, joined lines kept as one continuous run.' },
         { p: 'pipe', n: 'CleanOut', i: 'CleanOut', d: 'Add a clean-out to a pipe with one pick.' },
         { p: 'pipe', n: 'PipeSiphon', i: 'PipeSiphon', d: 'Place a siphon on a picked pipe, sized to the pipe.' },
         { p: 'pipe', n: 'ElbowToSiphon', i: 'ElbowToSiphon', d: 'Pick pipe elbows one after another — each is replaced by a siphon on the spot.' },
@@ -44,24 +44,25 @@
         { p: 'modify', n: 'Spring', i: 'SpringOut', d: 'Grow a short run from every open connector of a fitting, accessory or equipment.' },
         { p: 'modify', n: 'Split', i: 'SplitPipe', d: 'Split pipes, ducts, cable trays or conduits at a fixed distance.' },
         { p: 'modify', n: 'Break', i: 'Break', d: 'Drop part of a run into a 45° jog: two picks for the ends, one for the depth.' },
-        { p: 'modify', n: 'Align', i: 'Align', d: 'Pick a reference, then align as many elements to it as you like.' },
+        { p: 'modify', n: 'Align', i: 'Align', d: 'Pick a reference, then align one element to it (Single) or keep picking as many as you like (Multi).' },
         { p: 'modify', n: 'Arrange', i: 'Arrange', d: 'Align or evenly space runs, equipment or viewports by face or by center.' },
         { p: 'modify', n: 'RotateAround', i: 'RotateAround', d: 'Rotate elements around the axis of a round pipe, duct or conduit.' },
         { p: 'modify', n: 'MultiRotate', i: 'NormalRotate', d: 'Rotate each selected element around its own center.' },
         { p: 'modify', n: 'Select', i: 'SelectPipes', d: 'Select runs by size or system type.' },
-        { p: 'modify', n: 'SetSlope', i: 'SetSlope', d: 'Slope the selected pipes by picking the low point.' },
+        { p: 'modify', n: 'SetSlope', i: 'SetSlope', d: 'Slope a whole run toward the low point you pick — elbows and tees are rebuilt so the run stays connected, in one undo.' },
         { p: 'modify', n: 'DeleteFittings', i: 'DeleteFittings', d: 'Delete fittings and reconnect the runs they joined.', v: '0ZvDSGyE5Sw' },
-        { p: 'modify', n: 'SearchElements', i: 'SearchElements', d: 'Find elements by name or a picked sample, then filter, highlight and zoom to them.', v: 'j3xr4g16mQ4' },
+        { p: 'modify', n: 'SearchElements', i: 'SearchElements', d: 'Find elements by name or a picked sample, filter them by parameter values and change parameters in bulk — paste from Excel, replace, number.', v: 'j3xr4g16mQ4' },
         { p: 'modify', n: 'ScopeBox', i: 'ScopeBox', d: 'List the scope boxes and select them in the model.' },
 
-        // Check
-        { p: 'check', n: 'CheckClash', i: 'CheckClash', d: 'Clash check two sets of categories across the host and linked models, then walk through the results in 3D.', v: 'CajF_iKtAwI' },
-        { p: 'check', n: 'QuickCheck', i: 'QuickCheck', d: 'Pick one element and see everything that clashes with it — links included.' },
-        { p: 'check', n: 'CheckFitting', i: 'CheckFitting', d: 'Find fittings with open connectors before they reach the drawings.' },
-        { p: 'check', n: 'ResetColor', i: 'ResetColor', d: 'Clear the graphic overrides of the active view.' },
-        { p: 'check', n: 'MoveAvoid', i: 'MoveAvoid', d: 'Move an element up, down or sideways until it clears a clash.' },
-        { p: 'check', n: 'RouteAvoid', i: 'RouteAvoid', d: 'Route a run around an obstacle.' },
-        { p: 'check', n: 'MoveNearBy', i: 'MoveNearBy', d: 'Move an element as close as possible to another without touching it.' },
+        // Coordination
+        { p: 'coordination', n: 'CheckClash', i: 'CheckClash', d: 'Clash check two sets of categories across the host and linked models, then walk through the results in 3D.', v: 'CajF_iKtAwI' },
+        { p: 'coordination', n: 'QuickCheck', i: 'QuickCheck', d: 'Pick one element and see everything that clashes with it — links included.' },
+        { p: 'coordination', n: 'CheckFitting', i: 'CheckFitting', d: 'Find fittings with open connectors before they reach the drawings.' },
+        { p: 'coordination', n: 'ResetColor', i: 'ResetColor', d: 'Clear the graphic overrides of the active view.' },
+        { p: 'coordination', n: 'ShowOnPlan', i: 'ShowInPlanView', d: 'From a 3D view, section or elevation: open a plan view that shows the picked element, selected and zoomed — or make a new floor plan.' },
+        { p: 'coordination', n: 'MoveAvoid', i: 'MoveAvoid', d: 'Move an element up, down or sideways until it clears a clash.' },
+        { p: 'coordination', n: 'RouteAvoid', i: 'RouteAvoid', d: 'Route a run around an obstacle.' },
+        { p: 'coordination', n: 'MoveNearBy', i: 'MoveNearBy', d: 'Move an element as close as possible to another without touching it.' },
 
         // Document
         { p: 'document', n: 'SheetCreator', i: 'SheetWithActiveView', d: 'Create sheets from views, CAD files or a list pasted from Excel — numbered, with a live preview.', v: '2iKeqVSqcXM' },
@@ -72,6 +73,7 @@
         { p: 'document', n: 'ExtraCallout & ExtraSection', i: 'ExtraCallout', d: 'Draw callouts and sections directly on a sheet.', c: 2, v: 'mKzQXznkQlM' },
         { p: 'document', n: 'CreateTags', i: 'CreateTags', d: 'Tag a mixed selection — each element gets its own category’s tag.' },
         { p: 'document', n: 'TagRoom', i: 'TagRoom', d: 'Tag rooms from linked models or the current model in many plan views at once.' },
+        { p: 'document', n: 'DeleteUnidentifiedTags', i: 'DeleteUnidentifiedTags', d: 'Find tags that show “?” or lost their host — in a view, on sheets or the whole project — review the list, then delete them in one undo.' },
         { p: 'document', n: 'Match leaders', i: 'MatchTagAndTextnote', d: 'Make the leaders of tags and text notes match a reference — by distance or by angle.', c: 2 },
         { p: 'document', n: 'Spacing', i: 'TagAndTextnoteSpacing', d: 'Even out the spacing of tags and text notes.' },
         { p: 'document', n: 'TextSort', i: 'TextSort', d: 'Number text notes along a direction you pick.' },
@@ -79,7 +81,7 @@
         { p: 'document', n: 'SplitText', i: 'SplitText', d: 'Split a multi-line note into one note per line — each line stays where it was.' },
         { p: 'document', n: 'Crop tools', i: 'SetCropBox', d: 'Set a crop box with two points, and style or reset crop region lines.', c: 4 },
         { p: 'document', n: 'Create3D', i: 'ThreeDView', d: 'Create a 3D view of the selected elements.' },
-        { p: 'document', n: 'ShowInPlan', i: 'ShowInPlanView', d: 'Open a plan view where the picked element is visible.' },
+        { p: 'document', n: 'DuplicateView', i: 'DuplicateView', d: 'Duplicate many views at once — plain, with detailing or as dependent, several copies each, named with a prefix, suffix and numbering.' },
         { p: 'document', n: 'ShowAll', i: 'ShowAll', d: 'Temporarily show every category, filter, workset and hidden element in a view.' },
         { p: 'document', n: 'Toggles', i: 'ToggleCad', d: 'One-click toggles for CAD links, CAD halftone, Revit links and the section box.', c: 4 },
         { p: 'document', n: 'CadWork', i: 'CadWork', d: 'CAD link control panel: open in AutoCAD, reload, bind, unload or remove — Autodesk Docs links too.' },
@@ -87,6 +89,8 @@
         { p: 'document', n: 'CopyFromLink', i: 'CopyFromLink', d: 'Copy grids, levels, columns, framing and floors from a Revit link.' },
         { p: 'document', n: 'ProjectInfo', i: 'ProjectInfo', d: 'Project, sheet, view, level, parameter and room reports — edit them and export to Excel.' },
         { p: 'document', n: 'GroupManager', i: 'GroupManager', d: 'Browse model and detail groups and open the views that show them.' },
+        { p: 'document', n: 'TemplateWork', i: 'TemplateWork', d: 'Copy settings from one view template to many at once — whole rows or single categories, filters and worksets.' },
+        { p: 'document', n: 'CalloutManager', i: 'CalloutManager', d: 'List every callout with its parent view and sheet, and move callouts to another parent view — crop, template, sheet place and detail number kept.' },
         { p: 'document', n: 'WhoCreated?', i: 'WhoCreated', d: 'See who created, owns and last changed an element in a workshared model.' },
         { p: 'document', n: 'OwnerElements', i: 'OwnerElements', d: 'Count each team member’s elements and select them in the current view.' },
         { p: 'document', n: 'AI', i: 'AI', d: 'Connect Claude, GitHub Copilot, Cursor and other AI apps to Revit through MCP.', link: '#ai' }

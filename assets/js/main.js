@@ -283,7 +283,7 @@
         var a = e.target.closest('[data-track]');
         if (!a) return;
         var kind = a.getAttribute('data-track');
-        if (kind === 'download') track('file_download', { file_name: 'BIM9_Connect_Setup.exe', link_url: a.href });
+        if (kind === 'download') track('file_download', { file_name: 'BIM9_Connect_Setup.rar', link_url: a.href });
         if (kind === 'purchase') track('purchase_click', { link_url: a.href, store: 'Autodesk App Store' });
     });
 

@@ -21,7 +21,7 @@
         { p: 'pipe', n: 'ParaConnect2', i: 'ParaConnect2', d: 'Bridge a vent pipe to another pipe with a 45° pipe and a tee on each. Pick the bridge diameter.' },
         { p: 'pipe', n: 'PerpenConnect', i: 'PerpenConnect', d: 'Connect two perpendicular pipes with a tee, even with a big elevation difference.', v: 'NrFmdxjenMI' },
         { p: 'pipe', n: 'PerpenConnect2', i: 'PerpenConnect2', d: 'Rebuild the branch perpendicular to the main and join them with a tee and an elbow.' },
-        { p: 'pipe', n: 'AlignConnect 1 & 2', i: 'AlignConnect1', d: 'Align a branch pipe with the main pipe and connect it with a tee — branch slope kept.', c: 2 },
+        { p: 'pipe', n: 'AlignConnect 1 & 2', i: 'AlignConnect1', d: 'Align a branch pipe with the main pipe and connect it with a tee — branch slope kept. AlignConnect1 can also put the tee where you click on the main.', c: 2 },
         { p: 'pipe', n: 'CrossConnect', i: 'CrossConnect', d: 'Bridge the nearest points of two pipes with a new pipe and a tee on each.' },
         { p: 'pipe', n: 'PipesByLines', i: 'PipesByLines', d: 'Turn picked Revit or CAD lines into pipes — at a height above the level and with a slope, joined lines kept as one continuous run.' },
         { p: 'pipe', n: 'CleanOut', i: 'CleanOut', d: 'Add a clean-out to a pipe with one pick.' },
@@ -31,19 +31,19 @@
 
         // MEP
         { p: 'mep', n: 'TwoElbows45 Up & Down', i: 'TwoElbows45Up', d: 'Pick a run and jog it up or down with two 45° elbows.', c: 2 },
-        { p: 'mep', n: 'Elbow90To45', i: 'TwoElbows45', d: 'Box-select runs — every 90° corner is rebuilt with two 45° elbows.' },
+        { p: 'mep', n: 'TwoElbows45', i: 'TwoElbows45', d: 'Box-select runs — every 90° corner, sloped pipes included, is rebuilt with two 45° elbows.' },
         { p: 'mep', n: 'Collinear', i: 'CollinearConnect', d: 'Line two parallel runs up in plan and bridge them at 135°.' },
         { p: 'mep', n: 'AutoElbow', i: 'AutoElbow', d: 'Connect the two nearest selected runs with an elbow.' },
         { p: 'mep', n: 'CreateElbows', i: 'CreateElbows', d: 'Elbow toolbox: 45° and 90° up or down from any pipe, duct, cable tray or conduit.' },
         { p: 'mep', n: 'FamilyByCad', i: 'FamilyByCad', d: 'Place a family at every CAD block or text on a layer — level, wall, ceiling and face hosted.' },
 
         // Modify
-        { p: 'modify', n: 'SuperConnect', i: 'SuperConnect', d: 'Align two fittings or runs and connect them directly.' },
+        { p: 'modify', n: 'SuperConnect', i: 'SuperConnect', d: 'Align two fittings or runs and connect them directly — runs of different sizes are joined with a transition.' },
         { p: 'modify', n: 'AutoConnect', i: 'AutoConnect', d: 'Box-select: every pair of open connectors within your distance is aligned and connected.' },
         { p: 'modify', n: 'Disconnect', i: 'Disconnect', d: 'Disconnect every connector in a box selection.' },
         { p: 'modify', n: 'Spring', i: 'SpringOut', d: 'Grow a short run from every open connector of a fitting, accessory or equipment.' },
         { p: 'modify', n: 'Split', i: 'SplitPipe', d: 'Split pipes, ducts, cable trays or conduits at a fixed distance.' },
-        { p: 'modify', n: 'Break', i: 'Break', d: 'Drop part of a run into a 45° jog: two picks for the ends, one for the depth.' },
+        { p: 'modify', n: 'Break', i: 'Break', d: 'Drop part of a run into a 90° or 45° jog: two picks for the ends, one for the depth — the run keeps its tags, insulation and slope.' },
         { p: 'modify', n: 'Align', i: 'Align', d: 'Pick a reference, then align one element to it (Single) or keep picking as many as you like (Multi).' },
         { p: 'modify', n: 'Arrange', i: 'Arrange', d: 'Align or evenly space runs, equipment or viewports by face or by center.' },
         { p: 'modify', n: 'RotateAround', i: 'RotateAround', d: 'Rotate elements around the axis of a round pipe, duct or conduit.' },
@@ -55,14 +55,14 @@
         { p: 'modify', n: 'ScopeBox', i: 'ScopeBox', d: 'List the scope boxes and select them in the model.' },
 
         // Coordination
-        { p: 'coordination', n: 'CheckClash', i: 'CheckClash', d: 'Clash check two sets of categories across the host and linked models, then walk through the results in 3D.', v: 'CajF_iKtAwI' },
+        { p: 'coordination', n: 'CheckClash', i: 'CheckClash', d: 'Clash check two sets of categories across the host and linked models with a tolerance, see every clash at once in 3D, refresh after fixing and export to Excel.', v: 'CajF_iKtAwI' },
         { p: 'coordination', n: 'QuickCheck', i: 'QuickCheck', d: 'Pick one element and see everything that clashes with it — links included.' },
         { p: 'coordination', n: 'CheckFitting', i: 'CheckFitting', d: 'Find fittings with open connectors before they reach the drawings.' },
         { p: 'coordination', n: 'ResetColor', i: 'ResetColor', d: 'Clear the graphic overrides of the active view.' },
         { p: 'coordination', n: 'ShowOnPlan', i: 'ShowInPlanView', d: 'From a 3D view, section or elevation: open a plan view that shows the picked element, selected and zoomed — or make a new floor plan.' },
         { p: 'coordination', n: 'MoveAvoid', i: 'MoveAvoid', d: 'Move an element up, down or sideways until it clears a clash.' },
         { p: 'coordination', n: 'RouteAvoid', i: 'RouteAvoid', d: 'Route a run around an obstacle.' },
-        { p: 'coordination', n: 'MoveNearBy', i: 'MoveNearBy', d: 'Move an element as close as possible to another without touching it.' },
+        { p: 'coordination', n: 'MoveNextTo', i: 'MoveNearBy', d: 'Move an element next to another, leaving the gap you type.' },
 
         // Document
         { p: 'document', n: 'SheetCreator', i: 'SheetWithActiveView', d: 'Create sheets from views, CAD files or a list pasted from Excel — numbered, with a live preview.', v: '2iKeqVSqcXM' },
@@ -71,7 +71,7 @@
         { p: 'document', n: 'DuplicateViewport', i: 'DuplicateViewPort', d: 'Duplicate a viewport and place it on the current sheet.' },
         { p: 'document', n: 'ExportSheetList', i: 'ExportSheetList', d: 'Export the sheet list with revisions to Excel or CSV, in Project Browser order.' },
         { p: 'document', n: 'ExtraCallout & ExtraSection', i: 'ExtraCallout', d: 'Draw callouts and sections directly on a sheet.', c: 2, v: 'mKzQXznkQlM' },
-        { p: 'document', n: 'CreateTags', i: 'CreateTags', d: 'Tag a mixed selection — each element gets its own category’s tag.' },
+        { p: 'document', n: 'TagSelectedElements', i: 'CreateTags', d: 'Tag the selected elements, any mix of categories — each gets its own category’s tag, stacked in one column with tidy leaders.' },
         { p: 'document', n: 'TagRoom', i: 'TagRoom', d: 'Tag rooms from linked models or the current model in many plan views at once.' },
         { p: 'document', n: 'DeleteUnidentifiedTags', i: 'DeleteUnidentifiedTags', d: 'Find tags that show “?” or lost their host — in a view, on sheets or the whole project — review the list, then delete them in one undo.' },
         { p: 'document', n: 'Match leaders', i: 'MatchTagAndTextnote', d: 'Make the leaders of tags and text notes match a reference — by distance or by angle.', c: 2 },
@@ -84,7 +84,7 @@
         { p: 'document', n: 'DuplicateView', i: 'DuplicateView', d: 'Duplicate many views at once — plain, with detailing or as dependent, several copies each, named with a prefix, suffix and numbering.' },
         { p: 'document', n: 'ShowAll', i: 'ShowAll', d: 'Temporarily show every category, filter, workset and hidden element in a view.' },
         { p: 'document', n: 'Toggles', i: 'ToggleCad', d: 'One-click toggles for CAD links, CAD halftone, Revit links and the section box.', c: 4 },
-        { p: 'document', n: 'CadWork', i: 'CadWork', d: 'CAD link control panel: open in AutoCAD, reload, bind, unload or remove — Autodesk Docs links too.' },
+        { p: 'document', n: 'CadWork', i: 'CadWork', d: 'CAD link control panel: open in AutoCAD, reload, bind, unload or remove — and link many CAD files at once, each on its own level.' },
         { p: 'document', n: 'ExportCAD', i: 'ExportCAD', d: 'Export sheets to DWG — one combined file or one per sheet, with naming rules and print sets.', v: 'H9-jNe9hKuE' },
         { p: 'document', n: 'CopyFromLink', i: 'CopyFromLink', d: 'Copy grids, levels, columns, framing and floors from a Revit link.' },
         { p: 'document', n: 'ProjectInfo', i: 'ProjectInfo', d: 'Project, sheet, view, level, parameter and room reports — edit them and export to Excel.' },
@@ -283,7 +283,7 @@
         var a = e.target.closest('[data-track]');
         if (!a) return;
         var kind = a.getAttribute('data-track');
-        if (kind === 'download') track('file_download', { file_name: 'BIM9_Connect_Setup.rar', link_url: a.href });
+        if (kind === 'download') track('file_download', { file_name: 'BIM9_Connect_Setup.exe', link_url: a.href });
         if (kind === 'purchase') track('purchase_click', { link_url: a.href, store: 'Autodesk App Store' });
     });
 

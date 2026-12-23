@@ -302,6 +302,7 @@
 
     // ---------------- Contact form ----------------
     var form = $('#contact-form'), btn = $('#submit-btn'), status = $('#form-status');
+    var CONTACT_EMAIL = 'bim9solution@gmail.com', SEND_TIMEOUT_MS = 15000;
     function setStatus(text, kind) { status.textContent = text; status.className = 'form-status' + (kind ? ' ' + kind : ''); }
 
     form.addEventListener('submit', function (e) {
@@ -324,28 +325,52 @@
             (payload.company ? '\nCompany: ' + payload.company : '') +
             (payload.phone ? '\nPhone: ' + payload.phone : '') +
             '\nTopic: ' + payload.topic + '\n\n' + payload.message;
-        var mailto = 'mailto:bim9solution@gmail.com?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(body);
+        var mailto = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(body);
 
         btn.disabled = true;
         btn.textContent = 'Sending…';
         setStatus('', '');
 
-        function fallback() {
-            window.location.href = mailto;
-            setStatus('Opening your email app to send the message…', 'info');
+        // Not confirmed as sent: keep what the visitor typed and offer the email app.
+        function showFailure() {
+            setStatus('We could not confirm that your message was sent. Your text is still here – please try again later or email us at ' + CONTACT_EMAIL + '.', 'info');
+            var link = document.createElement('a');
+            link.className = 'btn btn-outline btn-block';
+            link.style.marginTop = '12px';
+            link.href = mailto;
+            link.textContent = 'Send with your email app';
+            status.appendChild(link);
         }
 
-        fetch('https://formsubmit.co/ajax/bim9solution@gmail.com', {
+        // The time limit also covers reading the answer, not only the first byte.
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null, timer;
+        var timeout = new Promise(function (resolve, reject) {
+            timer = setTimeout(function () { reject(new Error('timeout')); if (ctrl) ctrl.abort(); }, SEND_TIMEOUT_MS);
+        });
+        var request = fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: ctrl ? ctrl.signal : undefined
         }).then(function (res) {
-            if (res.ok) {
-                setStatus('Thank you! We will reply as soon as possible.', 'ok');
-                form.reset();
-                track('generate_lead', { topic: payload.topic });
-            } else { fallback(); }
-        }).catch(fallback).then(function () {
+            // FormSubmit answers HTTP 200 even when it sends nothing (e.g. form not activated):
+            // only "success" in the body tells the truth, as the text "true" or "false".
+            return res.json().then(function (data) {
+                if (!res.ok || !data || String(data.success) !== 'true') {
+                    throw new Error((data && data.message) || 'HTTP ' + res.status);
+                }
+            });
+        });
+
+        Promise.race([request, timeout]).then(function () {
+            setStatus('Thank you! We will reply as soon as possible.', 'ok');
+            form.reset();
+            track('generate_lead', { topic: payload.topic });
+        }, function (err) {
+            if (window.console) console.warn('Contact form not sent:', err && err.message);
+            showFailure();
+        }).then(function () {
+            clearTimeout(timer);
             btn.disabled = false;
             btn.textContent = 'Send message';
         });

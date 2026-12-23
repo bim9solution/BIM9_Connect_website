@@ -303,6 +303,8 @@
     // ---------------- Contact form ----------------
     var form = $('#contact-form'), btn = $('#submit-btn'), status = $('#form-status');
     var CONTACT_EMAIL = 'bim9solution@gmail.com', SEND_TIMEOUT_MS = 15000;
+    // Web3Forms access key: public by design, it only delivers to the inbox it was created for.
+    var WEB3FORMS_KEY = '4d181a62-4e38-41ff-9473-742a8148e0e0';
     function setStatus(text, kind) { status.textContent = text; status.className = 'form-status' + (kind ? ' ' + kind : ''); }
 
     form.addEventListener('submit', function (e) {
@@ -313,19 +315,21 @@
         if ($('#honey').value) { setStatus('Thank you! We will reply as soon as possible.', 'ok'); form.reset(); return; }
 
         var payload = {
+            access_key: WEB3FORMS_KEY,
+            from_name: 'BIM9_Connect website',
             name: form.name.value.trim(),
             email: form.email.value.trim(),
             company: form.company.value.trim(),
             phone: form.phone.value.trim(),
             topic: form.topic.value,
             message: form.message.value.trim(),
-            _subject: 'BIM9_Connect – ' + form.topic.value + ' – ' + form.name.value.trim()
+            subject: 'BIM9_Connect – ' + form.topic.value + ' – ' + form.name.value.trim()
         };
         var body = 'Name: ' + payload.name + '\nEmail: ' + payload.email +
             (payload.company ? '\nCompany: ' + payload.company : '') +
             (payload.phone ? '\nPhone: ' + payload.phone : '') +
             '\nTopic: ' + payload.topic + '\n\n' + payload.message;
-        var mailto = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(body);
+        var mailto = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(body);
 
         btn.disabled = true;
         btn.textContent = 'Sending…';
@@ -347,14 +351,13 @@
         var timeout = new Promise(function (resolve, reject) {
             timer = setTimeout(function () { reject(new Error('timeout')); if (ctrl) ctrl.abort(); }, SEND_TIMEOUT_MS);
         });
-        var request = fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+        var request = fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payload),
             signal: ctrl ? ctrl.signal : undefined
         }).then(function (res) {
-            // FormSubmit answers HTTP 200 even when it sends nothing (e.g. form not activated):
-            // only "success" in the body tells the truth, as the text "true" or "false".
+            // The message is sent only when the answer says so: check "success", not just the HTTP code.
             return res.json().then(function (data) {
                 if (!res.ok || !data || String(data.success) !== 'true') {
                     throw new Error((data && data.message) || 'HTTP ' + res.status);

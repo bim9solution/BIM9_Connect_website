@@ -37,8 +37,8 @@
         { p: 'mep', n: 'AutoElbow', i: 'AutoElbow', d: 'Connect the two nearest selected runs with an elbow.' },
         { p: 'mep', n: 'CreateElbows', i: 'CreateElbows', d: 'Elbow toolbox: 45° and 90° up or down from any pipe, duct, cable tray or conduit.' },
         { p: 'mep', n: 'FamilyByCad', i: 'FamilyByCad', d: 'Place a family at every CAD block or text on a layer — level, wall, ceiling and face hosted.' },
-        { p: 'mep', n: 'SmartDrainage', i: 'SmartDrainage', pro: true, d: 'Pick a plumbing fixture, then a drain pipe or stack — possible routes are checked for slope, fitting room and clashes, ranked and previewed. Adjust one with sliders and build it in one undo.' },
-        { p: 'mep', n: 'SmartSprinkler', i: 'SmartSprinkler', pro: true, d: 'Connect many sprinklers to one pipe or riser — branch-line layouts are sized by pipe schedule, checked for clashes, ranked and previewed. Sizes are preliminary, not a hydraulic calculation.' },
+        { p: 'mep', n: 'SmartDrainage', i: 'SmartDrainage', pro: true, d: 'Pick a plumbing fixture, then a drain pipe or stack — possible routes are checked for slope, fitting room and clashes, ranked and previewed. Adjust one with sliders and build it in one undo.', v: 'XGYoTy-E1HA' },
+        { p: 'mep', n: 'SmartSprinkler', i: 'SmartSprinkler', pro: true, d: 'Connect many sprinklers to one pipe or riser — branch-line layouts are sized by pipe schedule, checked for clashes, ranked and previewed. Sizes are preliminary, not a hydraulic calculation.', v: 'yr7PcAHcHvI' },
         { p: 'mep', n: 'SmartHanger', i: 'SmartHanger', pro: true, d: 'Place supports for many horizontal pipes, ducts, cable trays and conduits at once — from ceiling, floor or wall, at your spacing — and find supports that clash. No load calculation.' },
 
         // Modify

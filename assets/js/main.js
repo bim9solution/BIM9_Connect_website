@@ -65,7 +65,7 @@
         { p: 'coordination', n: 'ResetColor', i: 'ResetColor', d: 'Clear the graphic overrides of the active view.' },
         { p: 'coordination', n: 'ShowOnPlan', i: 'ShowInPlanView', d: 'From a 3D view, section or elevation: open a plan view that shows the picked element, selected and zoomed — or make a new floor plan.' },
         { p: 'coordination', n: 'MoveAvoid', i: 'MoveAvoid', d: 'Move an element up, down or sideways until it clears a clash, leaving the gap you type.' },
-        { p: 'coordination', n: 'RouteAvoid', i: 'RouteAvoid', d: 'Route a run around an obstacle.' },
+        { p: 'coordination', n: 'RouteAvoid', i: 'RouteAvoid', d: 'Route a run around an obstacle.', v: 'HH3PXybCrv4' },
         { p: 'coordination', n: 'MoveNextTo', i: 'MoveNearBy', d: 'Move an element next to another, leaving the gap you type.' },
 
         // Document

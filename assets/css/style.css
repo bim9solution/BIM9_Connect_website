@@ -400,6 +400,11 @@ h3 { font-size: 19px; font-stretch: 106%; letter-spacing: -0.01em; line-height: 
 .smart-body h3 { margin-top: 12px; font-size: clamp(21px, 2.2vw, 27px); }
 .smart-body h3 + p { margin-top: 8px; color: var(--muted); }
 .smart-more { margin-top: 28px; text-align: center; color: var(--muted); }
+.smart-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; }
+.smart-shot { align-self: stretch; display: grid; place-items: center; background: #1b1e25; }
+.smart-shot img { width: 100%; height: auto; }
+.smart-wide .btn { margin-top: 22px; }
+@media (max-width: 1020px) { .smart-wide { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 820px) { .smart-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px 18px; }

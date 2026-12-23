@@ -19,7 +19,7 @@ Plain static site, no build step: push to `main` and GitHub Pages publishes it.
 
 1. Search `index.html` for the old version (e.g. `v4.0.5`) and replace every match — hero badge, download section, footer, and `softwareVersion` in the JSON-LD block.
 2. If the installer file name or release tag changed, update the download link in the `#download` section (`data-track="download"`).
-3. If tools were added, renamed or removed on the ribbon, update `TOOLS` in `assets/js/main.js` (one entry per card, `c` = number of commands on a grouped card), the ribbon replica in `index.html`, and the tool counts (75 / 12 / 7 / 15 / 7 / 34) in the texts.
+3. If tools were added, renamed or removed on the ribbon, update `TOOLS` in `assets/js/main.js` (one entry per card, `c` = number of commands on a grouped card, `pro: true` = licensed tool on a free panel), the ribbon replica in `index.html`, and the tool counts (84 / 12 / 10 / 15 / 8 / 39: all / Pipe / MEP / Modify / Coordination / Document) in the texts.
 
 ## Adding a video
 

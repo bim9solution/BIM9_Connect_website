@@ -5,11 +5,12 @@
     // ------------------------------------------------------------------
     // Tool list — mirrors the ribbon (Main/AllButton_PullDown.cs).
     // n = name, i = icon in assets/icons, d = description, c = commands
-    // on the card (default 1), v = YouTube id of a tutorial.
+    // on the card (default 1), v = YouTube id of a tutorial, pro = needs a
+    // license although its panel is free.
     // ------------------------------------------------------------------
     var PANELS = [
         { id: 'pipe', name: 'Pipe', free: true, blurb: 'Create plumbing parts and connect pipes with tees — every connection keeps the branch slope.' },
-        { id: 'mep', name: 'MEP', free: true, blurb: 'Elbow tools that work on pipes, ducts, cable trays and conduits, plus family placement from CAD.' },
+        { id: 'mep', name: 'MEP', free: true, blurb: 'Elbow tools that work on pipes, ducts, cable trays and conduits, plus family placement from CAD. The Smart tools need a license.' },
         { id: 'modify', name: 'Modify', free: false, blurb: 'Connect, split, slope, rotate and arrange runs — and find elements fast.' },
         { id: 'coordination', name: 'Coordination', free: false, blurb: 'Clash checks across host and linked models, jump to a plan view, and tools that move runs out of the way.' },
         { id: 'document', name: 'Document', free: false, blurb: 'Sheets, views, templates, callouts, tags, crops, CAD links and exports — plus model reports and the AI connection.' }
@@ -20,7 +21,7 @@
         { p: 'pipe', n: 'ParaConnect1', i: 'ParaConnect1', d: 'Connect two parallel pipes with a large elevation difference — tee on the main, 45° pipe, elbow on the branch.', v: 'OgTnvDWnid0' },
         { p: 'pipe', n: 'ParaConnect2', i: 'ParaConnect2', d: 'Bridge a vent pipe to another pipe with a 45° pipe and a tee on each. Pick the bridge diameter.' },
         { p: 'pipe', n: 'PerpenConnect', i: 'PerpenConnect', d: 'Connect two perpendicular pipes with a tee, even with a big elevation difference.', v: 'NrFmdxjenMI' },
-        { p: 'pipe', n: 'PerpenConnect2', i: 'PerpenConnect2', d: 'Rebuild the branch perpendicular to the main and join them with a tee and an elbow.' },
+        { p: 'pipe', n: 'PerpenConnect2', i: 'PerpenConnect2', d: 'Bridge a main and a branch at different heights with a new pipe at 90° or 45° — tee on the main, elbow on the branch.' },
         { p: 'pipe', n: 'AlignConnect 1 & 2', i: 'AlignConnect1', d: 'Align a branch pipe with the main pipe and connect it with a tee — branch slope kept. AlignConnect1 can also put the tee where you click on the main.', c: 2 },
         { p: 'pipe', n: 'CrossConnect', i: 'CrossConnect', d: 'Bridge the nearest points of two pipes with a new pipe and a tee on each.' },
         { p: 'pipe', n: 'PipesByLines', i: 'PipesByLines', d: 'Turn picked Revit or CAD lines into pipes — at a height above the level and with a slope, joined lines kept as one continuous run.' },
@@ -32,10 +33,13 @@
         // MEP
         { p: 'mep', n: 'TwoElbows45 Up & Down', i: 'TwoElbows45Up', d: 'Pick a run and jog it up or down with two 45° elbows.', c: 2 },
         { p: 'mep', n: 'TwoElbows45', i: 'TwoElbows45', d: 'Box-select runs — every 90° corner, sloped pipes included, is rebuilt with two 45° elbows.' },
-        { p: 'mep', n: 'Collinear', i: 'CollinearConnect', d: 'Line two parallel runs up in plan and bridge them at 135°.' },
+        { p: 'mep', n: 'Collinear', i: 'CollinearConnect', d: 'Join two parallel runs, level or sloped, with a short piece and two elbows — choose 90° or 45°.' },
         { p: 'mep', n: 'AutoElbow', i: 'AutoElbow', d: 'Connect the two nearest selected runs with an elbow.' },
         { p: 'mep', n: 'CreateElbows', i: 'CreateElbows', d: 'Elbow toolbox: 45° and 90° up or down from any pipe, duct, cable tray or conduit.' },
         { p: 'mep', n: 'FamilyByCad', i: 'FamilyByCad', d: 'Place a family at every CAD block or text on a layer — level, wall, ceiling and face hosted.' },
+        { p: 'mep', n: 'SmartDrainage', i: 'SmartDrainage', pro: true, d: 'Pick a plumbing fixture, then a drain pipe or stack — possible routes are checked for slope, fitting room and clashes, ranked and previewed. Adjust one with sliders and build it in one undo.' },
+        { p: 'mep', n: 'SmartSprinkler', i: 'SmartSprinkler', pro: true, d: 'Connect many sprinklers to one pipe or riser — branch-line layouts are sized by pipe schedule, checked for clashes, ranked and previewed. Sizes are preliminary, not a hydraulic calculation.' },
+        { p: 'mep', n: 'SmartHanger', i: 'SmartHanger', pro: true, d: 'Place supports for many horizontal pipes, ducts, cable trays and conduits at once — from ceiling, floor or wall, at your spacing — and find supports that clash. No load calculation.' },
 
         // Modify
         { p: 'modify', n: 'SuperConnect', i: 'SuperConnect', d: 'Align two fittings or runs and connect them directly — runs of different sizes are joined with a transition.' },
@@ -55,12 +59,12 @@
         { p: 'modify', n: 'ScopeBox', i: 'ScopeBox', d: 'List the scope boxes and select them in the model.' },
 
         // Coordination
-        { p: 'coordination', n: 'CheckClash', i: 'CheckClash', d: 'Clash check two sets of categories across the host and linked models with a tolerance, see every clash at once in 3D, refresh after fixing and export to Excel.', v: 'CajF_iKtAwI' },
+        { p: 'coordination', n: 'CheckClash', i: 'CheckClash', d: 'Clash check two sets of categories across the host and linked models with a tolerance, see every clash at once in 3D, refresh after fixing and export to Excel. Imports Navisworks clash reports too.', v: 'CajF_iKtAwI' },
         { p: 'coordination', n: 'QuickCheck', i: 'QuickCheck', d: 'Pick one element and see everything that clashes with it — links included.' },
         { p: 'coordination', n: 'CheckFitting', i: 'CheckFitting', d: 'Find fittings with open connectors before they reach the drawings.' },
         { p: 'coordination', n: 'ResetColor', i: 'ResetColor', d: 'Clear the graphic overrides of the active view.' },
         { p: 'coordination', n: 'ShowOnPlan', i: 'ShowInPlanView', d: 'From a 3D view, section or elevation: open a plan view that shows the picked element, selected and zoomed — or make a new floor plan.' },
-        { p: 'coordination', n: 'MoveAvoid', i: 'MoveAvoid', d: 'Move an element up, down or sideways until it clears a clash.' },
+        { p: 'coordination', n: 'MoveAvoid', i: 'MoveAvoid', d: 'Move an element up, down or sideways until it clears a clash, leaving the gap you type.' },
         { p: 'coordination', n: 'RouteAvoid', i: 'RouteAvoid', d: 'Route a run around an obstacle.' },
         { p: 'coordination', n: 'MoveNextTo', i: 'MoveNearBy', d: 'Move an element next to another, leaving the gap you type.' },
 
@@ -82,11 +86,13 @@
         { p: 'document', n: 'Crop tools', i: 'SetCropBox', d: 'Set a crop box with two points, and style or reset crop region lines.', c: 4 },
         { p: 'document', n: 'Create3D', i: 'ThreeDView', d: 'Create a 3D view of the selected elements.' },
         { p: 'document', n: 'DuplicateView', i: 'DuplicateView', d: 'Duplicate many views at once — plain, with detailing or as dependent, several copies each, named with a prefix, suffix and numbering.' },
+        { p: 'document', n: 'ElevationSection', i: 'ElevationSection', d: 'Change elevations into sections, or sections into elevations — view template, crop, annotations and the place on the sheet are kept.' },
         { p: 'document', n: 'ShowAll', i: 'ShowAll', d: 'Temporarily show every category, filter, workset and hidden element in a view.' },
         { p: 'document', n: 'Toggles', i: 'ToggleCad', d: 'One-click toggles for CAD links, CAD halftone, Revit links and the section box.', c: 4 },
         { p: 'document', n: 'CadWork', i: 'CadWork', d: 'CAD link control panel: open in AutoCAD, reload, bind, unload or remove — and link many CAD files at once, each on its own level.' },
         { p: 'document', n: 'ExportCAD', i: 'ExportCAD', d: 'Export sheets to DWG — one combined file or one per sheet, with naming rules and print sets.', v: 'H9-jNe9hKuE' },
         { p: 'document', n: 'CopyFromLink', i: 'CopyFromLink', d: 'Copy grids, levels, columns, framing and floors from a Revit link.' },
+        { p: 'document', n: 'CopyLinkDisplay', i: 'CopyLinkDisplay', d: 'Copy the display settings of one Revit link to other links, in many view templates or views at once. Revit 2024 or later.' },
         { p: 'document', n: 'ProjectInfo', i: 'ProjectInfo', d: 'Project, sheet, view, level, parameter and room reports — edit them and export to Excel.' },
         { p: 'document', n: 'GroupManager', i: 'GroupManager', d: 'Browse model and detail groups and open the views that show them.' },
         { p: 'document', n: 'TemplateWork', i: 'TemplateWork', d: 'Copy settings from one view template to many at once — whole rows or single categories, filters and worksets.' },
@@ -198,7 +204,7 @@
         else if (t.link) extra = '<a class="watch" href="' + t.link + '">Learn more →</a>';
         return '<article class="tool">' +
             '<span class="tool-icon"><img src="assets/icons/' + t.i + '.png" alt="" width="30" height="30" loading="lazy"></span>' +
-            '<div><h3>' + esc(t.n) + (showPanel ? ' <span class="ptag">' + esc(panel.name) + '</span>' : '') + '</h3>' +
+            '<div><h3>' + esc(t.n) + (showPanel ? ' <span class="ptag">' + esc(panel.name) + '</span>' : '') + (t.pro ? ' <span class="tag tag-pro">Pro</span>' : '') + '</h3>' +
             '<p>' + esc(t.d) + '</p>' + extra + '</div></article>';
     }
 
